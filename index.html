@@ -91,6 +91,15 @@ html[data-theme="dark"] #certifications .cert-head h3,
 html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 #certifications .cert-head h3,#certifications .row.cert summary{transition:none}
 
+/* PGIP-only report navigation; inherits the existing theme. */
+.pgip-preview-groups{display:flex;gap:7px;flex-wrap:wrap;margin:7px 0 10px}
+.pgip-preview-groups button{border:1px solid var(--card-border);background:var(--elevated);color:var(--muted);border-radius:8px;padding:8px 12px;font-size:.78rem;font-weight:700;min-height:38px}
+.pgip-preview-groups button[aria-pressed=true]{background:var(--tint);border-color:#a7a4d9;color:var(--text-em)}
+#project-pgip .page-tabs button[hidden]{display:none!important}
+#project-pgip .preview-toolbar{flex-wrap:wrap}
+.pgip-preview-context{display:block;flex-basis:100%;font-size:.75rem;color:var(--muted)}
+.pgip-gallery-group{color:var(--muted);font-size:.72rem;font-weight:750;letter-spacing:.035em;padding:5px 3px;flex-shrink:0}
+@media(max-width:900px){.pgip-gallery-group{align-self:center;max-width:105px;white-space:normal}}
 </style>
 <noscript><style>.bar nav{display:flex!important;flex-wrap:wrap}.menu-toggle{display:none!important}</style></noscript>
 </head>
@@ -113,21 +122,21 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <div class="hero-visual">
 <div class="workspace" aria-label="Interactive project insight explorer">
 <div class="workspace-top"><strong>MI / Analytics workspace</strong><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
-<h2 id="work-title">Product Growth Intelligence</h2>
-<p class="sample" id="work-source">Synthetic e-commerce dataset · Case study</p>
+<h2 id="work-title">Product Growth Intelligence Platform</h2>
+<p class="sample" id="work-source">Synthetic e-commerce · FY2024–25</p>
 <div class="workspace-tabs" role="group" aria-label="Select an analytics project">
 <button type="button" data-insight="pgip" aria-pressed="true">Growth</button><button type="button" data-insight="logistics" aria-pressed="false">Supply chain</button><button type="button" data-insight="ecommerce" aria-pressed="false">E-commerce</button><button type="button" data-insight="customer360" aria-pressed="false">Customer 360</button>
 </div>
-<div class="workspace-kpis" id="work-kpis" aria-live="polite"><div><b>$1.35M</b><small>Revenue analyzed</small></div><div><b>$406K</b><small>Profit analyzed</small></div><div><b>89.8%</b><small>90-day churn</small></div></div>
+<div class="workspace-kpis" id="work-kpis" aria-live="polite"><div><b>$931.7K</b><small>Completed revenue</small></div><div><b>$281.4K</b><small>Completed profit</small></div><div><b>30.2%</b><small>Profit margin</small></div></div>
 <div class="workspace-metric" id="work-metric">
-<div class="metric-label"><span id="metric-name">90-day customer churn</span><strong id="metric-value">89.8%</strong></div>
-<div class="meter" id="meter-wrap" role="img" aria-label="90-day customer churn: 89.8 percent"><div id="metric-fill" style="width:89.8%"></div></div>
-<p class="workspace-note" id="metric-note">A key retention risk in the synthetic dataset.</p>
+<div class="metric-label"><span id="metric-name">Order noncompletion rate</span><strong id="metric-value">31.9%</strong></div>
+<div class="meter" id="meter-wrap" role="img" aria-label="Order noncompletion rate: 31.9 percent"><div id="metric-fill" style="width:31.9%"></div></div>
+<p class="workspace-note" id="metric-note">574 of 1,800 placed orders were cancelled or returned.</p>
 </div>
-<div class="workspace-bottom"><button type="button" id="work-gallery">Explore report pages</button><span id="work-count">6 report pages</span></div>
+<div class="workspace-bottom"><button type="button" id="work-gallery">Explore report pages</button><span id="work-count">6 main + 4 drillthrough pages</span></div>
 </div><p class="visual-note">Interactive summary of the portfolio's reported findings. Switch projects to explore their metrics and original Power BI report pages.</p>
 </div>
-<aside aria-label="Professional highlights" class="proof"><h2>Professional highlights</h2><div class="highlights"><div><b>1,200+</b><span>Product records managed</span></div><div><b>19</b><span>Product categories structured</span></div><div><b>4</b><span>Analytics projects</span></div><div><b>20</b><span>Power BI report pages</span></div><div><b>180K+</b><span>Supply chain records analyzed</span></div><div><b>3</b><span>Professional credentials</span></div></div></aside>
+<aside aria-label="Professional highlights" class="proof"><h2>Professional highlights</h2><div class="highlights"><div><b>1,200+</b><span>Product records managed</span></div><div><b>19</b><span>Product categories structured</span></div><div><b>4</b><span>Analytics projects</span></div><div><b>24</b><span>Power BI report pages</span></div><div><b>180K+</b><span>Supply chain records analyzed</span></div><div><b>3</b><span>Professional credentials</span></div></div></aside>
 <aside class="evidence" aria-label="Selected analytical findings"><h2>Selected analytical findings</h2><a href="#project-logistics"><b>57.31%</b><span>Late-delivery rate<br><small>Supply chain case study · Public DataCo dataset</small></span><span class="finding-arrow" aria-hidden="true">↗</span></a><a href="#project-ecommerce"><b>3.05%</b><span>Repeat customer rate<br><small>E-commerce case study · Public Olist dataset</small></span><span class="finding-arrow" aria-hidden="true">↗</span></a></aside>
 </div><section class="split" id="projects">
 <h2 class="section-title">Explore my analytics work.</h2><p class="section-intro">Four end-to-end case studies. Explore original Power BI report pages, the business context, key findings and the methodology behind each project.</p>
@@ -140,23 +149,24 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <div class="index-progress" aria-hidden="true"><span id="project-progress"></span></div><p class="index-current" id="project-position">Case study 1 of 4</p>
 </nav><div class="project-list">
 <article class="proj" id="project-pgip"><p class="case-index">CASE STUDY / 01</p>
-<p class="dataset-label">Synthetic dataset · Growth &amp; retention</p><div class="project-heading"><h3>Product Growth Intelligence Platform (PGIP)</h3><time datetime="2026-11">Nov 2026</time></div>
-<p><strong>Featured project · Business performance, customer retention and growth analytics</strong></p>
-<p class="sum">A six-page Power BI decision-support report analyzing business growth, customer retention and conversion. I generated synthetic e-commerce data in Python, prepared it using PostgreSQL, SQL and Power Query, and built a dimensional model with DAX KPIs and time intelligence.</p>
-<div class="stats"><div><b>$1.35M</b><span>revenue analyzed (synthetic)</span></div><div><b>$406K</b><span>profit analyzed (synthetic)</span></div><div><b>89.8%</b><span>90-day churn rate</span></div></div>
+<p class="dataset-label">Synthetic e-commerce · FY2024–25</p><div class="project-heading"><h3>Product Growth Intelligence Platform (PGIP)</h3><time datetime="2026-11">Nov 2026</time></div>
+<p><strong>Featured project · Commercial performance, acquisition, profitability &amp; retention</strong></p>
+<p class="sum">An end-to-end Power BI decision-support platform built on synthetic e-commerce data for FY2024–25. Six executive and analytical pages plus four drillthrough views connect business performance, acquisition efficiency, customer economics, product profitability and retention to evidence-led actions. Built with Python, PostgreSQL, SQL, Power Query and a multi-fact semantic model with centralized DAX measures.</p>
+<div class="stats"><div><b>$931.7K</b><span>completed revenue · FY24–25</span></div><div><b>$281.4K</b><span>completed profit · FY24–25</span></div><div><b>30.2%</b><span>completed-order margin · FY24–25</span></div></div>
 <div class="dashboard-preview">
 <button class="shot" data-gallery="pgip" type="button"><img alt="PGIP Executive Overview dashboard showing revenue, profit, orders and business performance" decoding="async" height="718" loading="lazy" src="pgip-overview.png" width="1280"><span>Dashboard preview — Executive Overview</span></button>
-<p class="gallery-actions"><button class="btn main" data-open-gallery="pgip" type="button">View 6 dashboard pages</button><a class="btn alt" href="https://github.com/irshad480/Product-Growth-Intelligence-Platform" rel="noopener" target="_blank">View on GitHub</a>
+<p class="gallery-actions"><button class="btn main" data-open-gallery="pgip" type="button">View all 10 report pages</button><a class="btn alt" href="https://github.com/irshad480/Product-Growth-Intelligence-Platform" rel="noopener" target="_blank">View on GitHub</a>
 </p>
 </div>
 <ul class="tags"><li>Python</li><li>Pandas</li><li>PostgreSQL</li><li>SQL</li><li>Power Query</li><li>DAX</li><li>Data Modeling</li><li>Power BI</li></ul>
 <p class="story-heading">From analysis to action</p><dl class="project-story">
-<div class="story-row"><dt>Key findings</dt><dd><strong>Electronics emerged as the leading revenue-generating category, contributing $653K.</strong> A 68% session-based cart abandonment rate and an 89.8% 90-day churn rate highlight opportunities to improve conversion and customer retention. These findings are based on synthetic e-commerce data, not real company results.</dd></div>
-<div class="story-row"><dt>Business recommendations</dt><dd>Prioritize customer retention through targeted re-engagement campaigns, investigate funnel drop-offs, optimize underperforming product categories, and review inventory allocation for high-performing products.</dd></div>
+<div class="story-row"><dt>Key findings</dt><dd><strong>FY2025 completed revenue grew 21.9% to $511.8K, with $157.3K profit (+26.7% YoY).</strong> Electronics contributed 55.1% of revenue and $97.2K of year-over-year growth. Meanwhile, 275 of 918 placed orders did not complete ($199.1K in placed value); Paid Search converted at 9.6% versus Direct at 13.7%; and 92.9% of 787 eligible mature buyers were inactive for 90+ days.</dd></div>
+<div class="story-row"><dt>Business recommendations</dt><dd>Review category concentration, investigate cancellation and return drivers, audit Paid Search tracking and test landing pages, and run controlled reactivation and repeat-purchase experiments. Track completed-order margin, session purchase rate and repeat behavior in the Action Center.</dd></div>
+<div class="story-row"><dt>Interpretation</dt><dd>Synthetic case study, not real business outcomes. The 90-day inactivity measure is an operational proxy, not confirmed churn. Observed revenue per purchaser is period-specific, not forecast lifetime value.</dd></div>
 </dl>
 <details><summary>Technical methodology</summary><div>
-<p>Python generated customers, products, orders, sessions and events. PostgreSQL and SQL prepared the data, and Power Query shaped it for the model.</p>
-<ul><li>Model: three fact tables (orders, sessions, events) and three dimensions (date, users, products).</li><li>Helper tables for cohort, churn-risk, purchase-frequency, lifecycle and funnel analysis.</li><li>One central measures table with DAX KPIs and time intelligence: YTD, previous period, previous year and growth %.</li><li>Filters for date, country, customer segment and device.</li></ul></div></details>
+<p>Python generated 1,800 placed orders, 10,000 sessions and supporting customer, product and event data. PostgreSQL, SQL and Power Query prepared the semantic model.</p>
+<ul><li>Three fact tables (orders, sessions, events) and five dimensions (date, users, products, channel, session device), plus supporting analytical tables.</li><li>Centralized DAX measures, year-over-year comparisons, dynamic insight titles, sparklines and conditional formatting.</li><li>Completed-order financial KPIs exclude cancellations and returns; purchase events, conversion flags and matched purchasing sessions are measured separately.</li><li>Period, market and segment slicers, reset controls, cohort heatmap and product ranking selector.</li><li>Four drillthrough pages for category/SKU, channel/device, customer segment and individual customer order history, with inherited filters and back navigation.</li></ul></div></details>
 </article>
 <article class="proj" id="project-logistics"><p class="case-index">CASE STUDY / 02</p>
 <p class="dataset-label">Public DataCo dataset · Operations &amp; delivery</p><div class="project-heading"><h3>Logistics &amp; Supply Chain Performance Analytics</h3><time datetime="2026-10">Oct 2026</time></div>
@@ -277,11 +287,15 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 const galleries={
     pgip:[
       {src:'pgip-overview.png',alt:'Product Growth Intelligence Platform — Executive Overview'},
-      {src:'product-analytics.png',alt:'Product Growth Intelligence Platform — Product Analytics'},
-      {src:'customer-analytics.png',alt:'Product Growth Intelligence Platform — Customer Analytics'},
-      {src:'marketing-analytics.png',alt:'Product Growth Intelligence Platform — Marketing Analytics'},
-      {src:'pgip-retention.png',alt:'Product Growth Intelligence Platform — Customer Retention'},
-      {src:'pgip-insights.png',alt:'Product Growth Intelligence Platform — Insights'}
+      {src:'marketing-analytics.png',alt:'Product Growth Intelligence Platform — Growth & Acquisition'},
+      {src:'customer-analytics.png',alt:'Product Growth Intelligence Platform — Customer Economics'},
+      {src:'product-analytics.png',alt:'Product Growth Intelligence Platform — Product Profitability'},
+      {src:'pgip-retention.png',alt:'Product Growth Intelligence Platform — Retention & Cohorts'},
+      {src:'pgip-insights.png',alt:'Product Growth Intelligence Platform — Action Center'},
+      {src:'pgip-category-drillthrough.png',alt:'Product Growth Intelligence Platform — Category / Product Diagnostics'},
+      {src:'pgip-channel-drillthrough.png',alt:'Product Growth Intelligence Platform — Channel / Acquisition Diagnostics'},
+      {src:'pgip-customer-segment-drillthrough.png',alt:'Product Growth Intelligence Platform — Customer Segment Diagnostics'},
+      {src:'pgip-customer-drillthrough.png',alt:'Product Growth Intelligence Platform — Customer Order History'}
     ],
     logistics:[
       {src:'logistics-overview.png',alt:'Supply Chain Analytics — Delivery Performance Overview'},
@@ -353,7 +367,10 @@ function createThumbs(){
     b.append(img,span);setAsset(img,p.src,'','thumbs');
     b.addEventListener('click',()=>show(n));return b;
   });
-  thumbRail.replaceChildren(...pageButtons);
+  if(active==='pgip'){
+    const label=t=>{const el=document.createElement('div');el.className='pgip-gallery-group';el.textContent=t;return el};
+    thumbRail.replaceChildren(label('Main report · 6 pages'),...pageButtons.slice(0,6),label('Drillthrough · 4 pages'),...pageButtons.slice(6));
+  }else thumbRail.replaceChildren(...pageButtons);
 }
 function open(name,start=0){if(!galleries[name])return;trigger=document.activeElement;active=name;createThumbs();show(start);d.showModal();document.getElementById('gallery-close').focus()}
 document.querySelectorAll('[data-open-gallery]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.openGallery)));
@@ -363,13 +380,34 @@ document.querySelectorAll('[data-gallery]').forEach(b=>{
   const toolbar=document.createElement('div');toolbar.className='preview-toolbar';
   const lbl=document.createElement('label');lbl.htmlFor='pages-'+k;lbl.textContent='Explore report pages';
   const select=document.createElement('select');select.id=lbl.htmlFor;
-  pages.forEach((p,n)=>{const o=document.createElement('option');o.value=String(n);o.textContent=(n+1)+' / '+pages.length+' · '+pageName(p);select.append(o)});
+  let mainOptions,detailOptions;
+  if(k==='pgip'){
+    mainOptions=document.createElement('optgroup');mainOptions.label='Main report · 6 pages';
+    detailOptions=document.createElement('optgroup');detailOptions.label='Drillthrough · 4 pages';
+    select.append(mainOptions,detailOptions);
+  }
+  pages.forEach((p,n)=>{const o=document.createElement('option');o.value=String(n);o.textContent=(n+1)+' / '+pages.length+' · '+pageName(p);(k==='pgip'?(n<6?mainOptions:detailOptions):select).append(o)});
   toolbar.append(lbl,select);b.before(toolbar);
   const tabs=document.createElement('div');tabs.className='page-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Quick report page selection');
   const img=b.querySelector('img'),caption=b.querySelector('span');caption.classList.add('shot-caption');
   const buttons=pages.map((p,n)=>{const t=document.createElement('button');t.type='button';t.textContent=pageName(p);t.setAttribute('aria-pressed',String(n===0));t.addEventListener('click',()=>change(n));return t});
-  function change(n){if(n<0||n>=pages.length)return;current=n;select.value=String(n);buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(n===j)));const p=pages[n];setAsset(img,p.src,p.alt,'previews',true);caption.textContent='Dashboard preview — '+pageName(p)}
-  tabs.append(...buttons);b.before(tabs);
+  const groups=[];
+  function syncGroup(n){
+    if(k!=='pgip')return;
+    const detail=n>=6;
+    groups.forEach((x,j)=>x.setAttribute('aria-pressed',String(j===Number(detail))));
+    buttons.forEach((x,j)=>x.hidden=(j>=6)!==detail);
+    const note=toolbar.querySelector('.pgip-preview-context');
+    if(note)note.textContent=detail?'All-period reset context · Static preview':'FY2025 · All markets and segments · Static preview';
+  }
+  function change(n){if(n<0||n>=pages.length)return;current=n;select.value=String(n);buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(n===j)));syncGroup(n);const p=pages[n];setAsset(img,p.src,p.alt,'previews',true);caption.textContent='Dashboard preview — '+pageName(p)}
+  if(k==='pgip'){
+    const groupTabs=document.createElement('div');groupTabs.className='pgip-preview-groups';groupTabs.setAttribute('role','group');groupTabs.setAttribute('aria-label','PGIP report sections');
+    ['Main report · 6','Drillthrough · 4'].forEach((name,j)=>{const t=document.createElement('button');t.type='button';t.textContent=name;t.addEventListener('click',()=>change(j===0?0:6));groups.push(t);groupTabs.append(t)});
+    const note=document.createElement('small');note.className='pgip-preview-context';toolbar.append(note);
+    b.before(groupTabs);
+  }
+  tabs.append(...buttons);b.before(tabs);syncGroup(0);
   select.addEventListener('change',()=>change(Number(select.value)));
   b.addEventListener('click',()=>open(k,current));
 });
@@ -381,7 +419,7 @@ d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{if(trigger)trigger.focus()});
 const insights={
-pgip:{title:'Product Growth Intelligence',source:'Synthetic e-commerce dataset · Case study',kpis:[['$1.35M','Revenue analyzed'],['$406K','Profit analyzed'],['89.8%','90-day churn']],metric:'90-day customer churn',value:'89.8%',pct:89.8,note:'A key retention risk in the synthetic dataset.'},
+pgip:{title:'Product Growth Intelligence Platform',source:'Synthetic e-commerce · FY2024–25',kpis:[['$931.7K','Completed revenue'],['$281.4K','Completed profit'],['30.2%','Profit margin']],metric:'Order noncompletion rate',value:'31.9%',pct:31.9,note:'574 of 1,800 placed orders were cancelled or returned.'},
 logistics:{title:'Logistics & Supply Chain',source:'Public DataCo dataset · Case study',kpis:[['180K+','Records'],['57.31%','Late-delivery rate'],['$20.13M','Sales tied to late orders']],metric:'Late-delivery rate',value:'57.31%',pct:57.31,note:'Delivery risks and sales exposure across shipping modes and regions.'},
 ecommerce:{title:'E-commerce Sales & Customers',source:'Public Olist dataset · Case study',kpis:[['99K','Orders'],['95K','Customers'],['3.05%','Repeat customers']],metric:'Repeat customer rate',value:'3.05%',pct:3.05,note:'A retention opportunity for second-purchase and win-back campaigns.'},
 customer360:{title:'Customer 360 Analytics',source:'Retail analytics · Case study',kpis:[['5','Report pages'],['Star','Schema model'],['DAX','KPI measures']],metric:'Report coverage',value:'5 pages',pct:null,note:'Executive KPIs, customer segmentation, product promotions, store operations and recommendations.'}
@@ -396,7 +434,7 @@ document.querySelectorAll('[data-insight]').forEach(b=>b.addEventListener('click
   $('meter-wrap').style.display=p.pct===null?'none':'';
   $('metric-fill').style.width=(p.pct??0)+'%';
   $('meter-wrap').setAttribute('aria-label',p.metric+': '+p.value);
-  $('work-count').textContent=galleries[workKey].length+' report pages';
+  $('work-count').textContent=workKey==='pgip'?'6 main + 4 drillthrough pages':galleries[workKey].length+' report pages';
 }));
 $('work-gallery').addEventListener('click',()=>open(workKey));
 const menu=document.querySelector('.menu-toggle'),nav=$('main-nav');
