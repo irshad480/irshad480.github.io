@@ -100,6 +100,28 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 .pgip-preview-context{display:block;flex-basis:100%;font-size:.75rem;color:var(--muted)}
 .pgip-gallery-group{color:var(--muted);font-size:.72rem;font-weight:750;letter-spacing:.035em;padding:5px 3px;flex-shrink:0}
 @media(max-width:900px){.pgip-gallery-group{align-self:center;max-width:105px;white-space:normal}}
+
+/* Scanner effect: pure CSS, no canvas, video or external runtime. */
+.scan-frame{--scan-color:#7770ee;position:relative;display:block;overflow:hidden;isolation:isolate}
+.shot>span.scan-frame{display:block;padding:0;border-radius:10px 10px 0 0}
+.scan-frame::before{content:"";position:absolute;inset:8px;pointer-events:none;z-index:2;opacity:.6;--corner:linear-gradient(var(--scan-color),var(--scan-color));background:var(--corner) left top/17px 2px,var(--corner) left top/2px 17px,var(--corner) right top/17px 2px,var(--corner) right top/2px 17px,var(--corner) left bottom/17px 2px,var(--corner) left bottom/2px 17px,var(--corner) right bottom/17px 2px,var(--corner) right bottom/2px 17px;background-repeat:no-repeat}
+.scan-frame::after{content:"";position:absolute;left:0;right:0;top:-28px;height:24px;pointer-events:none;z-index:3;opacity:0;background:linear-gradient(to bottom,transparent,rgba(112,102,238,.14) 32%,rgba(126,115,255,.30) 48%,var(--scan-color) 53%,rgba(126,115,255,.27) 58%,transparent);filter:drop-shadow(0 0 5px rgba(104,92,245,.4));will-change:top}
+@keyframes scan-sweep{0%{top:-28px;opacity:0}6%{opacity:.9}86%{opacity:.9}92%{top:100%;opacity:0}100%{top:100%;opacity:0}}
+@media(hover:hover){.shot:hover .scan-frame::after{animation:scan-sweep 2.5s ease-in-out 1 both}}
+.shot:focus-visible .scan-frame::after{animation:scan-sweep 2.5s ease-in-out 1 both}
+.resume-card{display:grid;grid-template-columns:minmax(220px, .95fr) minmax(0,1.25fr);gap:clamp(22px,4vw,56px);align-items:center;border:1px solid var(--line);border-radius:20px;background:var(--elevated);padding:clamp(18px,3vw,32px)}
+.resume-scanner{display:grid;place-items:center;min-height:300px;background:var(--soft);border:1px solid var(--card-border);border-radius:14px;padding:24px;--scan-color:#7770ee}
+.resume-scanner::after{animation:scan-sweep 6.4s linear infinite}
+.resume-scanner.scan-paused::after,.resume-scanner.scan-offscreen::after{animation-play-state:paused}
+.resume-sheet{width:100%;max-width:300px;background:#fff;color:#252e3d;box-shadow:0 10px 28px #141c3630;border:1px solid #e0e4ef;border-radius:2px;padding:20px 19px;line-height:1.4;font-family:var(--body)}
+.resume-sheet-kicker{font-size:.56rem;letter-spacing:.15em;font-weight:750;color:#65718a}
+.resume-sheet h3{font:750 clamp(.94rem,2vw,1.24rem)/1.25 var(--body);letter-spacing:-.035em;color:#252e3d;margin:6px 0 3px}
+.resume-role{color:#526174;font-size:.68rem;font-weight:650}.resume-rule{height:1px;background:#cbd3e3;margin:11px 0}.resume-sheet h4{font-size:.59rem;letter-spacing:.08em;color:#353a75;margin:10px 0 3px}.resume-sheet h4+p{font-size:.64rem;color:#526174;line-height:1.5}
+.resume-copy h3{font-size:clamp(1.4rem,2.8vw,2.1rem);line-height:1.25;margin:10px 0 12px}.resume-copy>p:not(.eyebrow){color:var(--muted);max-width:55ch}.resume-copy .cta{margin-top:20px;flex-wrap:wrap}.resume-copy .resume-caption{font-size:.75rem;margin-top:15px}.resume-copy .eyebrow{font-size:.78rem}.resume-copy #scan-toggle{font-size:.83rem}
+[data-theme=dark] .resume-scanner{--scan-color:#a89cff}[data-theme=dark] .shot .scan-frame{--scan-color:#a89cff}
+@media(max-width:700px){.resume-card{grid-template-columns:1fr}.resume-scanner{padding:20px;min-height:0}.resume-copy .cta{gap:8px}}
+@media(prefers-reduced-motion:reduce){.scan-frame::after{animation:none!important;display:none!important}#scan-toggle{display:none!important}}
+
 </style>
 <noscript><style>.bar nav{display:flex!important;flex-wrap:wrap}.menu-toggle{display:none!important}</style></noscript>
 </head>
@@ -114,7 +136,7 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <p class="availability"><span aria-hidden="true"></span> OPEN TO DATA ANALYST OPPORTUNITIES IN THE UAE</p>
 <p class="eyebrow">Muhammed Irshad M K <span>/</span> Data Analyst</p>
 <h1>Raw data. <em>Clear insights.</em> Better decisions.</h1>
-<p class="lede">BCA graduate and Google-certified data analytics professional with hands-on experience in product data management, business intelligence and analytical reporting.</p>
+<p class="lede">BCA graduate and Google Data Analytics certificate holder with freelance product data management experience. I turn data into clear business insights using SQL, Power BI, Excel and Python — from Dubai real estate to product growth, logistics and e-commerce.</p>
 <p class="hero-tools">SQL <span>·</span> Power BI <span>·</span> Excel <span>·</span> Python</p>
 <div class="cta"><a class="btn main" href="#projects">Explore my work</a><a class="btn alt" href="https://drive.google.com/file/d/1fQT8I76gKz39A-XtrxepKB0E1WphQ5xZ/view?usp=sharing" target="_blank" rel="noopener">View CV</a></div>
 <div class="hero-links"><a href="https://www.linkedin.com/in/muhammed-irshad-b21523360" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/irshad480" target="_blank" rel="noopener">GitHub</a><a href="#contact">Contact</a></div>
@@ -153,14 +175,14 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <p><strong>Featured project · UAE property market activity, location intelligence and pricing benchmarks</strong></p>
 <p class="sum">An end-to-end analytics project examining 1,394,567 registered sale-related procedure records across 244 known Dubai areas. Python and Pandas support data validation, PostgreSQL and SQL provide a reproducible analytical layer, and Power Query, DAX and Power BI deliver a seven-page interactive report. The dashboard distinguishes registered market activity from eligible residential pricing and compares complete years with matched YTD periods.</p>
 <div class="stats"><div><b>1.39M</b><span>registered records · all snapshot dates</span></div><div><b>AED 3.85T</b><span>registered value · all snapshot dates</span></div><div><b>244</b><span>known registered areas</span></div></div>
-<div class="dashboard-preview"><button class="shot" data-gallery="dubai" type="button"><img alt="Dubai Real Estate Intelligence Executive Overview dashboard showing market activity, registered value, prices and registration mix" decoding="async" height="1620" loading="lazy" src="dubai-executive-overview.png" width="2880"><span>Dashboard preview — Executive Overview</span></button>
+<div class="dashboard-preview"><button class="shot" data-gallery="dubai" type="button"><span class="scan-frame"><img alt="Dubai Real Estate Intelligence — Home, report navigation and methodology" decoding="async" height="1620" loading="lazy" src="dubai-home.png" width="2880"></span><span class="shot-caption">Dashboard preview — Home</span></button>
 <p class="gallery-actions"><button class="btn main" data-open-gallery="dubai" type="button">View all 7 report pages</button><a class="btn alt" href="https://github.com/irshad480/Dubai-Real-Estate-Intelligence" rel="noopener" target="_blank">View on GitHub</a></p></div>
 <ul class="tags"><li>Python</li><li>Pandas</li><li>PostgreSQL</li><li>SQL</li><li>Power Query</li><li>DAX</li><li>Data Modeling</li><li>Azure Maps</li><li>Power BI</li></ul>
 <p class="story-heading">From analysis to action</p><dl class="project-story">
 <div class="story-row"><dt>Key findings</dt><dd><strong>2025 registered value reached AED 682.27B (+31.2% YoY), with 214,802 records (+19.7%).</strong> Eligible residential median price per ft² rose 8.4% to AED 1,686; off-plan records accounted for 62.6% of 2025 volume. Business Bay and Al Barsha South Fourth show different volume and price profiles.</dd></div>
 <div class="story-row"><dt>Business recommendations</dt><dd>Monitor high-volume and premium areas separately, investigate changes in property and registration mix, and require comparable cohorts before interpreting price shifts. Reconcile the latest coverage with official DLD releases before relying on recent-period changes.</dd></div>
 <div class="story-row"><dt>Interpretation</dt><dd>Independent analysis of a third-party DLD-derived snapshot, not official market totals or investment returns. Matched Jan 1–Dec 7 YTD counts fell 25.5% in 2026, but coverage may be incomplete. Seven approximate mapped area reference points are not property coordinates or community boundaries.</dd></div></dl>
-<details><summary>Technical methodology</summary><div><p>Python and Pandas validated 20 source columns, missingness, quality flags and transaction IDs. PostgreSQL scripts reproduce the analysis separately; Power BI imports the original CSV through a configurable parameter.</p><ul><li>One Sales fact table, five dimensions (Date, Area, Property, Registration, Usage) and a dedicated measure table.</li><li>89 DAX measures, native Azure Maps, filter and reset controls, fixed-year benchmarking and conditional formatting.</li><li>Eligible residential AED/ft² uses unflagged residential Unit/Villa records with positive PSF; area ranking requires at least 100 eligible records.</li><li>Yearly charts show 2015–2025; the fixed Strategic Insights page uses 2025 vs 2024 and matched 2026 YTD comparisons.</li><li>Python and SQLite independently reconciled annual counts, values and eligible record counts; PostgreSQL scripts and native interaction tests require local verification.</li></ul></div></details>
+<details><summary>Technical methodology</summary><div><p>Python and Pandas validated 20 source columns, missingness, quality flags and transaction IDs. PostgreSQL scripts reproduce the analysis separately; Power BI imports the original CSV through a configurable parameter.</p><ul><li>One Sales fact table, five dimensions (Date, Area, Property, Registration, Usage) and a dedicated measure table.</li><li>89 DAX measures, native Azure Maps, filter and reset controls, fixed-year benchmarking and conditional formatting.</li><li>Seven report pages in original order: Home, Executive Overview, Location Intelligence, Property Intelligence, Pricing Intelligence, Market Dynamics and Strategic Insights.</li><li>Eligible residential AED/ft² uses unflagged residential Unit/Villa records with positive PSF; area ranking requires at least 100 eligible records.</li><li>Yearly charts show 2015–2025; the fixed Strategic Insights page uses 2025 vs 2024 and matched 2026 YTD comparisons.</li><li>Python and SQLite independently reconciled annual counts, values and eligible record counts; PostgreSQL scripts and native interaction tests require local verification.</li></ul></div></details>
 </article>
 <article class="proj" id="project-pgip"><p class="case-index">CASE STUDY / 02</p>
 <p class="dataset-label">Synthetic e-commerce · FY2024–25</p><div class="project-heading"><h3>Product Growth Intelligence Platform (PGIP)</h3><time datetime="2026-11">Nov 2026</time></div>
@@ -168,7 +190,7 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <p class="sum">An end-to-end Power BI decision-support platform built on synthetic e-commerce data for FY2024–25. Six executive and analytical pages plus four drillthrough views connect business performance, acquisition efficiency, customer economics, product profitability and retention to evidence-led actions. Built with Python, PostgreSQL, SQL, Power Query and a multi-fact semantic model with centralized DAX measures.</p>
 <div class="stats"><div><b>$931.7K</b><span>completed revenue · FY24–25</span></div><div><b>$281.4K</b><span>completed profit · FY24–25</span></div><div><b>30.2%</b><span>completed-order margin · FY24–25</span></div></div>
 <div class="dashboard-preview">
-<button class="shot" data-gallery="pgip" type="button"><img alt="PGIP Executive Overview dashboard showing revenue, profit, orders and business performance" decoding="async" height="718" loading="lazy" src="pgip-overview.png" width="1280"><span>Dashboard preview — Executive Overview</span></button>
+<button class="shot" data-gallery="pgip" type="button"><span class="scan-frame"><img alt="PGIP Executive Overview dashboard showing revenue, profit, orders and business performance" decoding="async" height="718" loading="lazy" src="pgip-overview.png" width="1280"></span><span class="shot-caption">Dashboard preview — Executive Overview</span></button>
 <p class="gallery-actions"><button class="btn main" data-open-gallery="pgip" type="button">View all 10 report pages</button><a class="btn alt" href="https://github.com/irshad480/Product-Growth-Intelligence-Platform" rel="noopener" target="_blank">View on GitHub</a>
 </p>
 </div>
@@ -187,7 +209,7 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <p><strong>Delivery reliability, operational risk and commercial exposure</strong></p>
 <p class="sum">A four-page Power BI supply chain intelligence report analyzing 180,519 order lines across 65,752 distinct orders. The historical DataCo case study combines Python and Pandas validation, Power Query, dimensional modeling and DAX to diagnose delivery performance, delay severity and commercial exposure.</p>
 <div class="stats"><div><b>65,752</b><span>distinct orders · 180,519 order lines</span></div><div><b>57.31%</b><span>late rate · eligible orders</span></div><div><b>$20.13M</b><span>late-order gross sales exposure</span></div></div><div class="dashboard-preview">
-<button class="shot" data-gallery="logistics" type="button"><img alt="LSCA Executive Overview showing service reliability, late orders, delay severity and commercial exposure" decoding="async" height="1081" loading="lazy" src="lsca-executive-overview.png" width="1921"><span>Dashboard preview — Executive Overview</span></button>
+<button class="shot" data-gallery="logistics" type="button"><span class="scan-frame"><img alt="LSCA Executive Overview showing service reliability, late orders, delay severity and commercial exposure" decoding="async" height="1081" loading="lazy" src="lsca-executive-overview.png" width="1921"></span><span class="shot-caption">Dashboard preview — Executive Overview</span></button>
 <p class="gallery-actions"><button class="btn main" data-open-gallery="logistics" type="button">View 4 dashboard pages</button><a class="btn alt" href="https://github.com/irshad480/Logistics-Supply-Chain-Performance-Analytics" rel="noopener" target="_blank">View on GitHub</a>
 </p>
 </div>
@@ -205,7 +227,7 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <p class="dataset-label">Public Olist dataset · Sales &amp; customers</p><div class="project-heading"><h3>E-commerce Sales Analytics</h3><time datetime="2026-09">Sep 2026</time></div>
 <p class="sum">A five-page Power BI case study of the Olist Brazilian e-commerce dataset, analyzing 99,441 orders, 96,096 unique customers and R$16.01M in recorded payments. The multi-fact model separates order, item, payment and review records, supported by PostgreSQL and SQL exploration, RFM segmentation and reusable views.</p>
 <div class="stats"><div><b>99,441</b><span>orders</span></div><div><b>96,096</b><span>unique customers</span></div><div><b>3.12%</b><span>repeat customer rate</span></div></div><div class="dashboard-preview">
-<button class="shot" data-gallery="ecommerce" type="button"><img alt="E-commerce Sales Analytics Executive Overview dashboard" decoding="async" height="718" loading="lazy" src="executive-overview.png" width="1280"><span>Dashboard preview — Executive Overview</span></button>
+<button class="shot" data-gallery="ecommerce" type="button"><span class="scan-frame"><img alt="E-commerce Sales Analytics Executive Overview dashboard" decoding="async" height="718" loading="lazy" src="executive-overview.png" width="1280"></span><span class="shot-caption">Dashboard preview — Executive Overview</span></button>
 <p class="gallery-actions"><button class="btn main" data-open-gallery="ecommerce" type="button">View 5 dashboard pages</button><a class="btn alt" href="https://github.com/irshad480/Ecommerce-Sales-Customer-Analytics" rel="noopener" target="_blank">View on GitHub</a>
 </p>
 </div>
@@ -221,21 +243,38 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 </div></div>
 </section>
 <section class="split" id="skills">
-<h2 class="section-title">Tools &amp; technical skills.</h2><p class="section-intro">The tools I use to prepare, validate, analyze and communicate data.</p>
+<h2 class="section-title">Tools &amp; technical skills.</h2><p class="section-intro">Tools and analytical methods demonstrated across my four case studies and freelance product data work.</p>
 <div><div class="stack"><h3>Core Skills &amp; Technologies</h3><div class="tech-grid"><div class="tech"><span class="logo logo-asset"><span class="logo-fallback" hidden>Power BI</span><img src="./Power-BI.svg" alt="" width="44" height="44" decoding="async" loading="lazy"></span><strong>Power BI</strong></div><div class="tech"><span class="logo generic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="7" rx="10" ry="4"></ellipse><path d="M6 7v18c0 2.2 4.5 4 10 4s10-1.8 10-4V7M6 16c0 2.2 4.5 4 10 4s10-1.8 10-4"></path></svg></span><strong>SQL</strong></div><div class="tech"><span class="logo logo-asset"><span class="logo-fallback" hidden>Excel</span><img src="./Excel.svg" alt="" width="44" height="44" decoding="async" loading="lazy"></span><strong>Excel</strong></div><div class="tech"><span class="logo logo-asset"><span class="logo-fallback" hidden>Python</span><img src="./python.svg" alt="" width="44" height="44" decoding="async" loading="lazy"></span><strong>Python</strong></div><div class="tech"><span class="logo logo-asset"><span class="logo-fallback" hidden>PostgreSQL</span><img src="./PostgreSQL.svg" alt="" width="44" height="44" decoding="async" loading="lazy"></span><strong>PostgreSQL</strong></div><div class="tech"><span class="logo generic dax" aria-hidden="true">DAX</span><strong>DAX</strong></div><div class="tech"><span class="logo logo-asset"><span class="logo-fallback" hidden>Power Query</span><img src="./Power-Query.svg" alt="" width="44" height="44" decoding="async" loading="lazy"></span><strong>Power Query</strong></div><div class="tech"><span class="logo generic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v22h22M9 21l6-7 5 4 8-10"></path><circle cx="9" cy="21" r="1.4" fill="currentColor"></circle><circle cx="15" cy="14" r="1.4" fill="currentColor"></circle><circle cx="20" cy="18" r="1.4" fill="currentColor"></circle><circle cx="28" cy="8" r="1.4" fill="currentColor"></circle></svg></span><strong>Data Analysis</strong></div></div></div><div class="skills">
 <div><h3>SQL &amp; Databases</h3><p>SQL, PostgreSQL, MySQL, Joins, CTEs, Window Functions, Subqueries, Views</p></div>
 <div><h3>Excel &amp; Reporting</h3><p>Microsoft Excel, PivotTables, VLOOKUP, XLOOKUP, SUMIFS, COUNTIFS, Google Sheets, MIS Reporting</p></div>
-<div><h3>Business Intelligence</h3><p>Power BI, DAX, Power Query, Tableau, Data Modeling, Dashboard Development</p></div>
-<div><h3>Analytics &amp; Insights</h3><p>KPI Reporting, Exploratory Data Analysis (EDA), Trend Analysis, Root Cause Analysis, Data Cleaning, Data Validation, ETL</p></div>
-<div><h3>Programming &amp; Tools</h3><p>Python (Pandas, NumPy), Jupyter Notebook, Git, GitHub, WordPress (WooCommerce)</p></div>
+<div><h3>Business Intelligence</h3><p>Power BI, DAX, Power Query, Dimensional &amp; Multi-fact Modeling, Drillthrough, Azure Maps, Tableau</p></div>
+<div><h3>Analytics &amp; Insights</h3><p>KPI Development, Exploratory Data Analysis (EDA), Pricing &amp; Market Analysis, Year-over-Year / YTD Comparisons, Cohort Analysis, RFM Segmentation, Delivery Diagnostics</p></div>
+<div><h3>Programming &amp; Tools</h3><p>Python (Pandas, NumPy), Data Cleaning &amp; Validation, ETL, Jupyter Notebook, Git, GitHub, WooCommerce</p></div>
 <div><h3>Professional Skills</h3><p>Analytical Thinking, Problem Solving, Data Storytelling, Communication, Attention to Detail</p></div>
 </div></div>
 </section>
 <section class="split" id="workflow"><h2 class="section-title">How I work with data.</h2><p class="section-intro">A structured approach that connects analysis to business decisions.</p>
-<div class="workflow-grid"><div class="workflow-step"><span class="step-icon" aria-hidden="true">⌕</span><h3>Understand</h3><p>Define the business problem, explore the source data and identify meaningful KPIs.</p></div><div class="workflow-step"><span class="step-icon" aria-hidden="true">≋</span><h3>Prepare</h3><p>Clean, validate and transform data with SQL, Python, Excel or Power Query.</p></div><div class="workflow-step"><span class="step-icon" aria-hidden="true">▥</span><h3>Analyze</h3><p>Model the data, build DAX measures and investigate trends, patterns and potential risks.</p></div><div class="workflow-step"><span class="step-icon" aria-hidden="true">✓</span><h3>Communicate</h3><p>Create dashboards, explain findings and recommend practical next steps.</p></div></div></section>
+<div class="workflow-grid"><div class="workflow-step"><span class="step-icon" aria-hidden="true">⌕</span><h3>Understand</h3><p>Define the business problem, explore the source data and identify meaningful KPIs.</p></div><div class="workflow-step"><span class="step-icon" aria-hidden="true">≋</span><h3>Prepare</h3><p>Clean, validate and transform data with SQL, Python, Excel or Power Query.</p></div><div class="workflow-step"><span class="step-icon" aria-hidden="true">▥</span><h3>Analyze</h3><p>Model the data, define DAX measures, compare like-for-like periods and investigate trends, segments and risks.</p></div><div class="workflow-step"><span class="step-icon" aria-hidden="true">✓</span><h3>Communicate</h3><p>Build interactive dashboards, communicate findings and limitations, and recommend practical next steps.</p></div></div></section>
 <section class="split about" id="about">
 <h2 class="section-title">About me.</h2>
-<div><p>I am a BCA graduate with the Google Data Analytics Professional Certificate and hands-on experience in product data management, business intelligence and analytical reporting.</p><p>At Artfy, I managed over 1,200 product records, developed a classification structure across 19 categories, validated data against source records and supported product development through competitor and trend analysis.</p><p>My analytics projects cover data preparation, exploratory analysis, data modeling, KPI development and interactive dashboard reporting. I focus on reliable data, analytical problem-solving and actionable business recommendations. I am seeking Data Analyst opportunities in the UAE.</p></div>
+<div><p>I am a BCA graduate with the Google Data Analytics Professional Certificate and hands-on experience in product data management, business intelligence and analytical reporting.</p><p>At Artfy, I managed over 1,200 product records, developed a classification structure across 19 categories, validated data against source records and supported product development through competitor and trend analysis.</p><p>My portfolio brings together four end-to-end analytics case studies: Dubai real estate market intelligence (1.39 million registered records), product growth and retention, supply chain performance, and e-commerce sales. I use reproducible data preparation, SQL analysis, data modeling, DAX and interactive Power BI reports to turn business questions into measurable insights.</p><p>I focus on reliable KPI definitions, transparent methodology and clear recommendations. I am seeking junior Data Analyst and related business intelligence opportunities in the UAE.</p></div>
+</section>
+<section class="split" id="resume" aria-labelledby="resume-title">
+<h2 class="section-title" id="resume-title">Professional profile.</h2>
+<div class="resume-card">
+  <div class="resume-scanner scan-frame" id="resume-scanner">
+    <div class="resume-sheet" aria-label="Portfolio-based CV summary">
+      <p class="resume-sheet-kicker">PROFESSIONAL PROFILE</p>
+      <h3>Muhammed Irshad M K</h3><p class="resume-role">Data Analyst · BCA Graduate</p>
+      <div class="resume-rule"></div>
+      <h4>CORE SKILLS</h4><p>SQL · Power BI · Excel · Python<br>PostgreSQL · DAX · Power Query</p>
+      <h4>EXPERIENCE</h4><p>Artfy · Freelance Product &amp; Data Management Associate<br>1,200+ product records · 19 categories</p>
+      <h4>SELECTED PROJECTS</h4><p>Dubai Real Estate Intelligence<br>Product Growth Intelligence Platform<br>Logistics &amp; Supply Chain Performance Analytics<br>E-commerce Sales Analytics</p>
+      <h4>EDUCATION &amp; CREDENTIALS</h4><p>BCA · University of Calicut<br>Google Data Analytics · HackerRank SQL · Deloitte simulation</p>
+    </div>
+  </div>
+  <div class="resume-copy"><p class="eyebrow">CV AT A GLANCE</p><h3>Experience, technical skills and analytics projects.</h3><p>A quick summary of my portfolio and professional background. Open the linked CV for the original document.</p><div class="cta"><a class="btn main" href="https://drive.google.com/file/d/1fQT8I76gKz39A-XtrxepKB0E1WphQ5xZ/view?usp=sharing" target="_blank" rel="noopener">View full CV ↗</a><button class="btn alt" id="scan-toggle" type="button" aria-pressed="false">Pause scan</button></div><p class="resume-caption">Portfolio summary · full CV available above</p></div>
+</div>
 </section>
 <section class="split" id="experience">
 <h2 class="section-title">Practical experience.</h2>
@@ -266,7 +305,7 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <h2 class="section-title">Contact</h2>
 <div>
 <h3 style="font-size:1.6rem">Hiring a Data Analyst?</h3>
-<p>I’m based in Kerala, India, and looking for Data Analyst opportunities in the UAE.</p>
+<p>I’m based in Kerala, India, and seeking Data Analyst and related BI opportunities in the UAE. Explore my case studies or get in touch to discuss a role.</p>
 <div class="cta">
 <a class="btn main" href="mailto:muhd.irshad.mk@gmail.com">muhd.irshad.mk@gmail.com</a>
 <a class="btn alt" href="https://drive.google.com/file/d/1fQT8I76gKz39A-XtrxepKB0E1WphQ5xZ/view?usp=sharing" rel="noopener" target="_blank">View CV</a>
@@ -278,7 +317,7 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <footer>© 2026 Muhammed Irshad M K <a class="back-top" href="#top">Back to top ↑</a></footer>
 </div>
 <dialog aria-label="Dashboard image gallery" id="lb">
-<div class="gallery-toolbar"><strong>Power BI dashboard gallery</strong><div class="gallery-tools"><a href="dubai-executive-overview.png" id="gallery-original" target="_blank" rel="noopener">Open original</a><button aria-label="Close dashboard gallery" id="gallery-close" type="button">Close ×</button></div></div>
+<div class="gallery-toolbar"><strong>Power BI dashboard gallery</strong><div class="gallery-tools"><a href="dubai-home.png" id="gallery-original" target="_blank" rel="noopener">Open original</a><button aria-label="Close dashboard gallery" id="gallery-close" type="button">Close ×</button></div></div>
 <div class="gallery-body"><div class="gallery-stage"><img alt="" id="gallery-image" decoding="async"></div><div id="gallery-pages" class="gallery-pages" role="group" aria-label="Report page thumbnails"></div></div>
 <div class="gallery-controls"><button aria-label="Previous dashboard page" id="gallery-prev" type="button">← Previous</button><span aria-live="polite" id="gallery-caption">Dashboard pages</span><button aria-label="Next dashboard page" id="gallery-next" type="button">Next →</button></div>
 </dialog>
@@ -287,8 +326,8 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 'use strict';
 const galleries={
     dubai:[
-      {src:'dubai-executive-overview.png',alt:'Dubai Real Estate Intelligence — Executive Overview'},
       {src:'dubai-home.png',alt:'Dubai Real Estate Intelligence — Home'},
+      {src:'dubai-executive-overview.png',alt:'Dubai Real Estate Intelligence — Executive Overview'},
       {src:'dubai-location-intelligence.png',alt:'Dubai Real Estate Intelligence — Location Intelligence'},
       {src:'dubai-property-intelligence.png',alt:'Dubai Real Estate Intelligence — Property Intelligence'},
       {src:'dubai-pricing-intelligence.png',alt:'Dubai Real Estate Intelligence — Pricing Intelligence'},
@@ -392,7 +431,7 @@ document.querySelectorAll('[data-gallery]').forEach(b=>{
   pages.forEach((p,n)=>{const o=document.createElement('option');o.value=String(n);o.textContent=(n+1)+' / '+pages.length+' · '+pageName(p);(k==='pgip'?(n<6?mainOptions:detailOptions):select).append(o)});
   toolbar.append(lbl,select);b.before(toolbar);
   const tabs=document.createElement('div');tabs.className='page-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Quick report page selection');
-  const img=b.querySelector('img'),caption=b.querySelector('span');caption.classList.add('shot-caption');
+  const img=b.querySelector('img'),caption=b.querySelector('.shot-caption');
   const buttons=pages.map((p,n)=>{const t=document.createElement('button');t.type='button';t.textContent=pageName(p);t.setAttribute('aria-pressed',String(n===0));t.addEventListener('click',()=>change(n));return t});
   const groups=[];
   function syncGroup(n){
@@ -428,6 +467,12 @@ logistics:{title:'Logistics & Supply Chain (LSCA)',source:'Public DataCo dataset
 ecommerce:{title:'E-commerce Sales Analytics',source:'Public Olist dataset · BRL',kpis:[['99,441','Orders'],['96,096','Customers'],['3.12%','Repeat customers']],metric:'Repeat customer rate',value:'3.12%',pct:3.12,note:'Observed repeat purchasing; test second-purchase campaigns.'}
 };
 const $=id=>document.getElementById(id);
+const scanner=$('resume-scanner'),scanToggle=$('scan-toggle');
+if(scanner&&scanToggle){
+  if(reduce){scanToggle.hidden=true;scanner.classList.add('scan-paused');}
+  scanToggle.addEventListener('click',()=>{const paused=scanner.classList.toggle('scan-paused');scanToggle.textContent=paused?'Resume scan':'Pause scan';scanToggle.setAttribute('aria-pressed',String(paused));});
+  if('IntersectionObserver' in window){const scanObserver=new IntersectionObserver(entries=>{entries.forEach(e=>scanner.classList.toggle('scan-offscreen',!e.isIntersecting));},{threshold:.01});scanObserver.observe(scanner);}
+}
 document.querySelectorAll('[data-insight]').forEach(b=>b.addEventListener('click',()=>{
   workKey=b.dataset.insight;const p=insights[workKey];if(!p)return;
   document.querySelectorAll('[data-insight]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
