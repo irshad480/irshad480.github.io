@@ -137,7 +137,7 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 </div><p class="visual-note">Interactive summary of the portfolio's reported findings. Switch projects to explore their metrics and original Power BI report pages.</p>
 </div>
 <aside aria-label="Professional highlights" class="proof"><h2>Professional highlights</h2><div class="highlights"><div><b>1,200+</b><span>Product records managed</span></div><div><b>19</b><span>Product categories structured</span></div><div><b>4</b><span>Analytics projects</span></div><div><b>24</b><span>Power BI report pages</span></div><div><b>180K+</b><span>Supply chain records analyzed</span></div><div><b>3</b><span>Professional credentials</span></div></div></aside>
-<aside class="evidence" aria-label="Selected analytical findings"><h2>Selected analytical findings</h2><a href="#project-logistics"><b>57.31%</b><span>Late-delivery rate<br><small>Supply chain case study · Public DataCo dataset</small></span><span class="finding-arrow" aria-hidden="true">↗</span></a><a href="#project-ecommerce"><b>3.05%</b><span>Repeat customer rate<br><small>E-commerce case study · Public Olist dataset</small></span><span class="finding-arrow" aria-hidden="true">↗</span></a></aside>
+<aside class="evidence" aria-label="Selected analytical findings"><h2>Selected analytical findings</h2><a href="#project-logistics"><b>57.31%</b><span>Late-delivery rate<br><small>LSCA · Non-cancelled orders · Public DataCo dataset</small></span><span class="finding-arrow" aria-hidden="true">↗</span></a><a href="#project-ecommerce"><b>3.05%</b><span>Repeat customer rate<br><small>E-commerce case study · Public Olist dataset</small></span><span class="finding-arrow" aria-hidden="true">↗</span></a></aside>
 </div><section class="split" id="projects">
 <h2 class="section-title">Explore my analytics work.</h2><p class="section-intro">Four end-to-end case studies. Explore original Power BI report pages, the business context, key findings and the methodology behind each project.</p>
 <div class="project-layout"><nav class="project-index" aria-label="Case study navigation">
@@ -169,22 +169,23 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <ul><li>Three fact tables (orders, sessions, events) and five dimensions (date, users, products, channel, session device), plus supporting analytical tables.</li><li>Centralized DAX measures, year-over-year comparisons, dynamic insight titles, sparklines and conditional formatting.</li><li>Completed-order financial KPIs exclude cancellations and returns; purchase events, conversion flags and matched purchasing sessions are measured separately.</li><li>Period, market and segment slicers, reset controls, cohort heatmap and product ranking selector.</li><li>Four drillthrough pages for category/SKU, channel/device, customer segment and individual customer order history, with inherited filters and back navigation.</li></ul></div></details>
 </article>
 <article class="proj" id="project-logistics"><p class="case-index">CASE STUDY / 02</p>
-<p class="dataset-label">Public DataCo dataset · Operations &amp; delivery</p><div class="project-heading"><h3>Logistics &amp; Supply Chain Performance Analytics</h3><time datetime="2026-10">Oct 2026</time></div>
-<p class="sum">A diagnostic analysis of 180K+ supply chain records covering 65K+ orders, using the public DataCo dataset. I validated data with Python and Pandas, developed Power BI KPIs and cross-checked results to identify delivery risks and associated sales exposure.</p>
-<div class="stats"><div><b>180K+</b><span>records (65,752 orders)</span></div><div><b>57.31%</b><span>late-delivery rate</span></div><div><b>$20.13M</b><span>sales tied to late orders</span></div></div><div class="dashboard-preview">
-<button class="shot" data-gallery="logistics" type="button"><img alt="Logistics dashboard overview showing order totals, sales, profit, delivery rates and delivery status distribution" decoding="async" height="718" loading="lazy" src="logistics-overview.png" width="1280"><span>Dashboard preview — Overview</span></button>
+<p class="dataset-label">Public DataCo dataset · Jan 2015 – Jan 2018</p><div class="project-heading"><h3>Logistics &amp; Supply Chain Performance Analytics (LSCA)</h3><time datetime="2026-10">Oct 2026</time></div>
+<p><strong>Flagship project · Delivery reliability, operational risk and commercial exposure</strong></p>
+<p class="sum">A four-page Power BI supply chain intelligence report analyzing 180,519 order lines across 65,752 distinct orders. The historical DataCo case study combines Python and Pandas validation, Power Query, dimensional modeling and DAX to diagnose delivery performance, delay severity and commercial exposure.</p>
+<div class="stats"><div><b>65,752</b><span>distinct orders · 180,519 order lines</span></div><div><b>57.31%</b><span>late rate · eligible orders</span></div><div><b>$20.13M</b><span>late-order gross sales exposure</span></div></div><div class="dashboard-preview">
+<button class="shot" data-gallery="logistics" type="button"><img alt="LSCA Executive Overview showing service reliability, late orders, delay severity and commercial exposure" decoding="async" height="1081" loading="lazy" src="lsca-executive-overview.png" width="1921"><span>Dashboard preview — Executive Overview</span></button>
 <p class="gallery-actions"><button class="btn main" data-open-gallery="logistics" type="button">View 4 dashboard pages</button><a class="btn alt" href="https://github.com/irshad480/Logistics-Supply-Chain-Performance-Analytics" rel="noopener" target="_blank">View on GitHub</a>
 </p>
 </div>
-<ul class="tags"><li>Python</li><li>Pandas</li><li>Power Query</li><li>DAX</li><li>Power BI</li></ul>
+<ul class="tags"><li>Python</li><li>Pandas</li><li>Power Query</li><li>DAX</li><li>Data Modeling</li><li>Power BI</li></ul>
 <p class="story-heading">From analysis to action</p><dl class="project-story">
-<div class="story-row"><dt>Key findings</dt><dd><strong>First Class shows a 95.32% late rate.</strong> Late orders carry 54.71% of total sales. Central Africa is at 57.96%, and Golf Bags &amp; Carts at 68.85%. Several region and shipping-mode pairs concentrate the risk.</dd></div>
-<div class="story-row"><dt>Business recommendations</dt><dd>Investigate First Class operations, prioritize high-exposure regions, review carrier and routing for risky region and shipping-mode pairs, and monitor risky product categories.</dd></div>
-<div class="story-row"><dt>Caveat</dt><dd>This is descriptive and diagnostic work. It shows patterns and exposure, not that delays cause profit changes.</dd></div>
+<div class="story-row"><dt>Key findings</dt><dd><strong>36,048 of 62,897 eligible orders were late (57.31%).</strong> First Class recorded a 100% late rate among non-cancelled orders, with one day scheduled versus two days actual. Standard Class accounted for 14,995 late orders. Western Europe and Central America together represented $6.40M in late-order gross sales. Overall late-order margin was 11.83%, compared with 12.29% for on-time or early orders.</dd></div>
+<div class="story-row"><dt>Business recommendations</dt><dd>Reassess First Class service commitments, prioritize high-volume Standard Class delays, investigate regional exposure and the 4,908 orders delayed by three days or more, and monitor delivery reliability and commercial margins.</dd></div>
+<div class="story-row"><dt>Caveat</dt><dd>Late-order gross sales represent exposure, not measured financial loss. This descriptive and diagnostic case study identifies associations rather than proving that delivery delays cause profit differences.</dd></div>
 </dl>
 <details><summary>Technical methodology</summary><div>
-<ol><li>Validated the data in Python and Pandas: missing values, duplicate rows, order IDs, delivery status and late-risk flags.</li><li>Prepared it in Power Query and built the Power BI model.</li><li>Wrote DAX measures for delivery, sales, profit and risk KPIs.</li><li>Cross-checked Power BI results against Python calculations.</li><li>Built four pages: overview, root cause, business impact and recommendations.</li></ol>
-<p>Method note: canceled shipments are excluded from delivery-rate denominators, and orders are counted with a distinct count because one order can have several items.</p></div></details>
+<ol><li>Validated data quality and order-level consistency using Python and Pandas.</li><li>Prepared data with Power Query and built a dimensional Power BI model separating order-level delivery metrics from order-line financial measures.</li><li>Developed DAX measures for distinct-order counts, eligible-order delivery rates, scheduled versus actual shipping days, delay severity, sales exposure, net-sales margins and context-responsive insights.</li><li>Cross-checked KPIs against Python calculations; reconciled late, early, on-time and cancelled orders.</li><li>Built four pages: Executive Overview, Delivery Diagnostics, Commercial Exposure and Action Center, with synchronized Period, Market and Shipping mode slicers, page navigation and reset-filter controls.</li></ol>
+<p>Method note: cancelled shipments are excluded from delivery-rate denominators; early and on-time orders are combined as reliable outcomes. Category-level distinct-order counts are non-additive because an order can contain multiple categories. Financial values are in USD; gross sales and recorded profit cover all order-line statuses.</p></div></details>
 </article>
 <article class="proj" id="project-ecommerce"><p class="case-index">CASE STUDY / 03</p>
 <p class="dataset-label">Public Olist dataset · Sales &amp; customers</p><div class="project-heading"><h3>E-commerce Sales &amp; Customer Analytics Dashboard</h3><time datetime="2026-09">Sep 2026</time></div>
@@ -298,10 +299,10 @@ const galleries={
       {src:'pgip-customer-drillthrough.png',alt:'Product Growth Intelligence Platform — Customer Order History'}
     ],
     logistics:[
-      {src:'logistics-overview.png',alt:'Supply Chain Analytics — Delivery Performance Overview'},
-      {src:'logistics-root-cause.png',alt:'Supply Chain Analytics — Root Cause Analysis'},
-      {src:'logistics-business-impact.png',alt:'Supply Chain Analytics — Business Impact'},
-      {src:'logistics-recommendations.png',alt:'Supply Chain Analytics — Recommendations'}
+      {src:'lsca-executive-overview.png',alt:'Logistics & Supply Chain Performance Analytics — Executive Overview'},
+      {src:'lsca-delivery-diagnostics.png',alt:'Logistics & Supply Chain Performance Analytics — Delivery Diagnostics'},
+      {src:'lsca-commercial-exposure.png',alt:'Logistics & Supply Chain Performance Analytics — Commercial Exposure'},
+      {src:'lsca-action-center.png',alt:'Logistics & Supply Chain Performance Analytics — Action Center'}
     ],
     ecommerce:[
       {src:'executive-overview.png',alt:'E-commerce Sales Analytics — Executive Overview'},
@@ -420,7 +421,7 @@ d.addEventListener('click',e=>{if(e.target===d)d.close()});
 d.addEventListener('close',()=>{if(trigger)trigger.focus()});
 const insights={
 pgip:{title:'Product Growth Intelligence Platform',source:'Synthetic e-commerce · FY2024–25',kpis:[['$931.7K','Completed revenue'],['$281.4K','Completed profit'],['30.2%','Profit margin']],metric:'Order noncompletion rate',value:'31.9%',pct:31.9,note:'574 of 1,800 placed orders were cancelled or returned.'},
-logistics:{title:'Logistics & Supply Chain',source:'Public DataCo dataset · Case study',kpis:[['180K+','Records'],['57.31%','Late-delivery rate'],['$20.13M','Sales tied to late orders']],metric:'Late-delivery rate',value:'57.31%',pct:57.31,note:'Delivery risks and sales exposure across shipping modes and regions.'},
+logistics:{title:'Logistics & Supply Chain (LSCA)',source:'Public DataCo dataset · Jan 2015 – Jan 2018',kpis:[['65,752','Distinct orders'],['57.31%','Late-delivery rate'],['$20.13M','Late-order gross sales']],metric:'Late-delivery rate (eligible orders)',value:'57.31%',pct:57.31,note:'36,048 of 62,897 non-cancelled orders were late; mean late delay was 1.62 days.'},
 ecommerce:{title:'E-commerce Sales & Customers',source:'Public Olist dataset · Case study',kpis:[['99K','Orders'],['95K','Customers'],['3.05%','Repeat customers']],metric:'Repeat customer rate',value:'3.05%',pct:3.05,note:'A retention opportunity for second-purchase and win-back campaigns.'},
 customer360:{title:'Customer 360 Analytics',source:'Retail analytics · Case study',kpis:[['5','Report pages'],['Star','Schema model'],['DAX','KPI measures']],metric:'Report coverage',value:'5 pages',pct:null,note:'Executive KPIs, customer segmentation, product promotions, store operations and recommendations.'}
 };
