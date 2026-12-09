@@ -137,7 +137,7 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 </div><p class="visual-note">Interactive summary of the portfolio's reported findings. Switch projects to explore their metrics and original Power BI report pages.</p>
 </div>
 <aside aria-label="Professional highlights" class="proof"><h2>Professional highlights</h2><div class="highlights"><div><b>1,200+</b><span>Product records managed</span></div><div><b>19</b><span>Product categories structured</span></div><div><b>4</b><span>Analytics projects</span></div><div><b>24</b><span>Power BI report pages</span></div><div><b>180K+</b><span>Supply chain records analyzed</span></div><div><b>3</b><span>Professional credentials</span></div></div></aside>
-<aside class="evidence" aria-label="Selected analytical findings"><h2>Selected analytical findings</h2><a href="#project-logistics"><b>57.31%</b><span>Late-delivery rate<br><small>LSCA · Non-cancelled orders · Public DataCo dataset</small></span><span class="finding-arrow" aria-hidden="true">↗</span></a><a href="#project-ecommerce"><b>3.05%</b><span>Repeat customer rate<br><small>E-commerce case study · Public Olist dataset</small></span><span class="finding-arrow" aria-hidden="true">↗</span></a></aside>
+<aside class="evidence" aria-label="Selected analytical findings"><h2>Selected analytical findings</h2><a href="#project-logistics"><b>57.31%</b><span>Late-delivery rate<br><small>LSCA · Non-cancelled orders · Public DataCo dataset</small></span><span class="finding-arrow" aria-hidden="true">↗</span></a><a href="#project-ecommerce"><b>3.12%</b><span>Repeat customer rate<br><small>E-commerce case study · Public Olist dataset</small></span><span class="finding-arrow" aria-hidden="true">↗</span></a></aside>
 </div><section class="split" id="projects">
 <h2 class="section-title">Explore my analytics work.</h2><p class="section-intro">Four end-to-end case studies. Explore original Power BI report pages, the business context, key findings and the methodology behind each project.</p>
 <div class="project-layout"><nav class="project-index" aria-label="Case study navigation">
@@ -188,21 +188,21 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <p>Method note: cancelled shipments are excluded from delivery-rate denominators; early and on-time orders are combined as reliable outcomes. Category-level distinct-order counts are non-additive because an order can contain multiple categories. Financial values are in USD; gross sales and recorded profit cover all order-line statuses.</p></div></details>
 </article>
 <article class="proj" id="project-ecommerce"><p class="case-index">CASE STUDY / 03</p>
-<p class="dataset-label">Public Olist dataset · Sales &amp; customers</p><div class="project-heading"><h3>E-commerce Sales &amp; Customer Analytics Dashboard</h3><time datetime="2026-09">Sep 2026</time></div>
-<p class="sum">An end-to-end analysis of 99K+ orders and 95K customers from the public Olist Brazilian e-commerce dataset using PostgreSQL and SQL. I built analytics-ready views, RFM customer segments and query indexes, then developed a five-page Power BI report to identify retention and delivery improvement opportunities.</p>
-<div class="stats"><div><b>99K</b><span>orders</span></div><div><b>95K</b><span>unique customers</span></div><div><b>3.05%</b><span>repeat customer rate</span></div></div><div class="dashboard-preview">
+<p class="dataset-label">Public Olist dataset · Sales &amp; customers</p><div class="project-heading"><h3>E-commerce Sales Analytics</h3><time datetime="2026-09">Sep 2026</time></div>
+<p class="sum">A five-page Power BI case study of the Olist Brazilian e-commerce dataset, analyzing 99,441 orders, 96,096 unique customers and R$16.01M in recorded payments. The multi-fact model separates order, item, payment and review records, supported by PostgreSQL and SQL exploration, RFM segmentation and reusable views.</p>
+<div class="stats"><div><b>99,441</b><span>orders</span></div><div><b>96,096</b><span>unique customers</span></div><div><b>3.12%</b><span>repeat customer rate</span></div></div><div class="dashboard-preview">
 <button class="shot" data-gallery="ecommerce" type="button"><img alt="E-commerce Sales Analytics Executive Overview dashboard" decoding="async" height="718" loading="lazy" src="executive-overview.png" width="1280"><span>Dashboard preview — Executive Overview</span></button>
 <p class="gallery-actions"><button class="btn main" data-open-gallery="ecommerce" type="button">View 5 dashboard pages</button><a class="btn alt" href="https://github.com/irshad480/Ecommerce-Sales-Customer-Analytics" rel="noopener" target="_blank">View on GitHub</a>
 </p>
 </div>
 <ul class="tags"><li>PostgreSQL</li><li>SQL</li><li>Power Query</li><li>DAX</li><li>Power BI</li></ul>
 <p class="story-heading">From analysis to action</p><dl class="project-story">
-<div class="story-row"><dt>Key findings</dt><dd><strong>Almost all customers buy once.</strong> About 3.05% come back, and 28.81% of orders are delayed. Average delivery takes about 12.43 days and the average review score is about 4.03 out of 5.</dd></div>
-<div class="story-row"><dt>Business recommendations</dt><dd>Run second-purchase and win-back campaigns, find consistently delayed regions, and review fulfillment bottlenecks.</dd></div>
+<div class="story-row"><dt>Key findings</dt><dd><strong>Repeat purchasing and regional concentration.</strong> Only 3.12% of customers placed multiple orders; the Southeast accounts for 64.59% of payment value. Late deliveries represent 6.77% of eligible deliveries, with a mean review score of 2.27/5 versus 4.29/5 for on-time or early deliveries. This is an association, not a causal effect.</dd></div>
+<div class="story-row"><dt>Business recommendations</dt><dd>Test second-purchase campaigns, monitor payment reliability, assess regional opportunities and investigate low-rated delivery exceptions.</dd></div>
 </dl>
 <details><summary>Technical methodology</summary><div>
-<p>Eleven SQL scripts take the data from database setup through validation, cleaning, exploratory analysis, business analysis, RFM customer segmentation, views, indexes and the final analytics view.</p>
-<p>In Power BI, DAX measures cover revenue, repeat customers, delivery rates and review rates. Text measures write an executive summary, risks and actions that update with the filters.</p></div></details>
+<p>The original SQL workflow covers database setup, validation, cleaning, exploratory analysis, RFM segmentation, views and indexes. The revised Power BI model has 10 tables, 8 relationships and 135 DAX measures, including display measures.</p>
+<p>Five pages cover Executive Overview, Sales Performance, Customer Analytics, Product Operations, and Insights &amp; Recommendations. Recorded payments are in BRL, not recognized net revenue. Distinct-order counts, eligible delivery rates and complete-month comparisons avoid misleading aggregations.</p></div></details>
 </article>
 <article class="proj" id="project-customer360"><p class="case-index">CASE STUDY / 04</p>
 <p class="dataset-label">Retail analytics · Customer &amp; store performance</p><div class="project-heading"><h3>Customer 360 Analytics Dashboard</h3><time datetime="2026-08">Aug 2026</time></div>
@@ -422,7 +422,7 @@ d.addEventListener('close',()=>{if(trigger)trigger.focus()});
 const insights={
 pgip:{title:'Product Growth Intelligence Platform',source:'Synthetic e-commerce · FY2024–25',kpis:[['$931.7K','Completed revenue'],['$281.4K','Completed profit'],['30.2%','Profit margin']],metric:'Order noncompletion rate',value:'31.9%',pct:31.9,note:'574 of 1,800 placed orders were cancelled or returned.'},
 logistics:{title:'Logistics & Supply Chain (LSCA)',source:'Public DataCo dataset · Jan 2015 – Jan 2018',kpis:[['65,752','Distinct orders'],['57.31%','Late-delivery rate'],['$20.13M','Late-order gross sales']],metric:'Late-delivery rate (eligible orders)',value:'57.31%',pct:57.31,note:'36,048 of 62,897 non-cancelled orders were late; mean late delay was 1.62 days.'},
-ecommerce:{title:'E-commerce Sales & Customers',source:'Public Olist dataset · Case study',kpis:[['99K','Orders'],['95K','Customers'],['3.05%','Repeat customers']],metric:'Repeat customer rate',value:'3.05%',pct:3.05,note:'A retention opportunity for second-purchase and win-back campaigns.'},
+ecommerce:{title:'E-commerce Sales Analytics',source:'Public Olist dataset · BRL',kpis:[['99,441','Orders'],['96,096','Customers'],['3.12%','Repeat customers']],metric:'Repeat customer rate',value:'3.12%',pct:3.12,note:'Observed repeat purchasing; test second-purchase campaigns.'},
 customer360:{title:'Customer 360 Analytics',source:'Retail analytics · Case study',kpis:[['5','Report pages'],['Star','Schema model'],['DAX','KPI measures']],metric:'Report coverage',value:'5 pages',pct:null,note:'Executive KPIs, customer segmentation, product promotions, store operations and recommendations.'}
 };
 const $=id=>document.getElementById(id);
