@@ -138,6 +138,26 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 .actual-cv{width:100%;background:#fff;border-radius:4px;overflow:hidden}.actual-cv iframe{display:block;border:0;width:100%;height:440px}.resume-scanner::after{animation:scan-sweep 4.5s linear 1 both}.resume-scanner:focus-within::after{display:none}.education-card{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);align-items:center}.university-logo{background:#fff!important;width:86px;height:86px;display:grid;place-items:center;border-radius:10px}.university-logo img{object-fit:contain;width:64px;height:64px}.education-card .cert-head{align-items:center}.education-card h3{margin:0}.education-card .sub{margin-top:5px}
 @media(prefers-reduced-motion:reduce){.workflow-grid.timeline-ready .workflow-step:not(.active){opacity:1}.workflow-grid:after{transition:none}.resume-scanner::after{display:none}}
 
+
+/* Refinement: education alignment, document-only preview, and compact controls */
+#education .education-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px 24px;padding:24px}
+#education .education-card .cert-head{display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:20px;min-width:0;text-align:left}
+#education .education-card .university-logo{width:86px;height:86px;flex:0 0 86px;margin:0;display:grid;place-items:center}
+#education .education-card .university-logo img{padding:0;width:66px;height:66px;object-fit:contain}
+#education .education-card .cert-head h3{min-height:0;margin:0;line-height:1.35}
+#education .education-card .cert-head .sub{margin:5px 0 0}
+#education .education-card .when{align-self:center}
+.actual-cv{max-width:440px;margin:auto;position:relative;isolation:isolate;box-shadow:0 8px 28px #14242f22}
+.actual-cv img{display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.resume-scanner::after{animation:scan-sweep 5s linear infinite both;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--scan-color) 20%,transparent) 42%,var(--scan-color) 53%,transparent 80%);filter:drop-shadow(0 0 5px var(--scan-color))}
+.resume-scanner.scan-offscreen::after{animation-play-state:paused}
+.hero-links{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px 0;margin-top:22px}
+.hero-links a{display:inline-flex;align-items:center;gap:7px;padding:5px 15px;border-right:1px solid var(--line);line-height:1.4}
+.hero-links a:first-child{padding-left:0}.hero-links a:last-child{border-right:0}
+.marquee-toggle{display:grid;place-items:center;width:38px;height:38px;padding:0;line-height:1;color:var(--ink);background:var(--surface);border-radius:50%;cursor:pointer}
+.marquee-toggle:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:600px){#education .education-card{grid-template-columns:1fr;padding:16px;gap:10px}#education .education-card .cert-head{gap:12px}#education .education-card .university-logo{width:62px;height:62px;flex-basis:62px}#education .education-card .university-logo img{width:48px;height:48px}#education .education-card .when{margin-left:74px}.hero-links a{padding-left:11px;padding-right:11px}}
+@media(prefers-reduced-motion:reduce){.resume-scanner::after{animation:none!important;display:none!important}}
 </style>
 <noscript><style>.bar nav{display:flex!important;flex-wrap:wrap}.menu-toggle{display:none!important}</style></noscript>
 </head>
@@ -152,7 +172,7 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <p class="availability"><span aria-hidden="true"></span> OPEN TO DATA ANALYST OPPORTUNITIES IN THE UAE</p>
 <p class="eyebrow">Muhammed Irshad M K <span>/</span> Data Analyst</p>
 <h1>Raw data. <em>Clear insights.</em> Better decisions.</h1>
-<p class="lede">BCA graduate and Google Data Analytics certificate holder with freelance product data management experience. I turn data into clear business insights using SQL, Power BI, Excel and Python — from Dubai real estate to product growth, logistics and e-commerce.</p>
+<p class="lede">I turn complex datasets into reliable insights that support better business decisions. A BCA graduate with the Google Data Analytics Professional Certificate and freelance experience managing 1,200+ product records, I apply practical analytics across Dubai real estate, product growth, supply chain and e-commerce.</p>
 <p class="hero-tools">SQL <span>·</span> Power BI <span>·</span> Excel <span>·</span> Python</p>
 <div class="cta"><a class="btn main" href="#projects">Explore my work</a><a class="btn alt" href="https://drive.google.com/file/d/1fQT8I76gKz39A-XtrxepKB0E1WphQ5xZ/view?usp=sharing" target="_blank" rel="noopener">View CV</a></div>
 <div class="hero-links"><a href="https://www.linkedin.com/in/muhammed-irshad-b21523360" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/irshad480" target="_blank" rel="noopener">GitHub</a><a href="#contact">Contact</a></div>
@@ -279,9 +299,9 @@ html[data-theme="dark"] #certifications .row.cert summary{color:#f0f3fb}
 <h2 class="section-title" id="resume-title">Professional profile.</h2>
 <div class="resume-card">
   <div class="resume-scanner scan-frame" id="resume-scanner">
-    <div class="actual-cv"><iframe title="Current CV document preview" src="https://drive.google.com/file/d/1fQT8I76gKz39A-XtrxepKB0E1WphQ5xZ/preview" loading="lazy"></iframe></div>
+    <div class="actual-cv"><img src="cv-preview.webp" data-direct="true" alt="One-page data analyst CV of Muhammed Irshad M K" width="1547" height="2002" loading="lazy"></div>
   </div>
-  <div class="resume-copy"><p class="eyebrow">CV AT A GLANCE</p><h3>Experience, technical skills and analytics projects.</h3><p>Preview my linked CV, or open the full document for my experience, skills and selected projects.</p><div class="cta"><a class="btn main" href="https://drive.google.com/file/d/1fQT8I76gKz39A-XtrxepKB0E1WphQ5xZ/view?usp=sharing" target="_blank" rel="noopener">View full CV ↗</a></div><p class="resume-caption">Original linked CV · preview requires internet access</p></div>
+  <div class="resume-copy"><p class="eyebrow">CV AT A GLANCE</p><h3>Experience, technical skills and analytics projects.</h3><p>A snapshot of my technical skills, freelance experience and selected analytical projects. The full CV is available from the link at the top of this page.</p><p class="resume-caption">CV preview · View the full CV from the navigation above.</p></div>
 </div>
 </section>
 <section class="split" id="experience">
@@ -526,17 +546,18 @@ if('IntersectionObserver' in window){
  if(!reduce){const storyObserver=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('story-active',e.isIntersecting)),{rootMargin:'-25% 0px -35% 0px',threshold:0});document.querySelectorAll('.project-story .story-row').forEach(el=>storyObserver.observe(el))}
 }
 
+const motionIcon=paused=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${paused?'<path d="M8 5v14l11-7z"/>':'<rect x="7" y="5" width="4" height="14" rx="1"/><rect x="13" y="5" width="4" height="14" rx="1"/>'}</svg>`;
 const toolsGrid=document.querySelector('.tech-grid'),stack=document.querySelector('.stack');
 if(toolsGrid&&stack&&!reduce){
  const title=stack.querySelector('h3'),top=document.createElement('div');top.className='stack-top';title.before(top);top.append(title);
- const pause=document.createElement('button');pause.type='button';pause.className='marquee-toggle';pause.textContent='Pause motion';pause.setAttribute('aria-pressed','false');top.append(pause);
+ const pause=document.createElement('button');pause.type='button';pause.className='marquee-toggle';pause.innerHTML=motionIcon(false);pause.setAttribute('aria-label','Pause skills animation');pause.title='Pause motion';pause.setAttribute('aria-pressed','false');top.append(pause);
  const marquee=document.createElement('div');marquee.className='tech-marquee';
  toolsGrid.before(marquee);const track=document.createElement('div');track.className='tech-track';marquee.append(track);
  Array.from(toolsGrid.children).forEach(el=>track.append(el));
  Array.from(track.children).forEach(el=>{const copy=el.cloneNode(true);copy.setAttribute('aria-hidden','true');track.append(copy);copy.querySelectorAll('img').forEach(img=>setAsset(img,img.getAttribute('src'),''))});
  toolsGrid.remove();
  if("IntersectionObserver" in window){const marqueeObserver=new IntersectionObserver(es=>{track.style.animationPlayState=es[0].isIntersecting?"":"paused"},{threshold:.01});marqueeObserver.observe(marquee)}
- pause.addEventListener('click',()=>{const paused=marquee.classList.toggle('paused');pause.textContent=paused?'Resume motion':'Pause motion';pause.setAttribute('aria-pressed',String(paused))});
+ pause.addEventListener('click',()=>{const paused=marquee.classList.toggle('paused');pause.innerHTML=motionIcon(paused);pause.setAttribute('aria-label',paused?'Resume skills animation':'Pause skills animation');pause.title=paused?'Resume motion':'Pause motion';pause.setAttribute('aria-pressed',String(paused))});
 }
 if('IntersectionObserver'in window&&!reduce){
  const highlights=document.querySelectorAll('.highlights b');
