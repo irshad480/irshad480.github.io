@@ -215,6 +215,16 @@ section{padding:clamp(45px,5.5vw,76px) 0}.contact{padding:clamp(22px,4vw,44px)}:
 .page-tabs button[data-pending]{cursor:progress;outline:1px dashed var(--accent);outline-offset:-3px}
 @media(prefers-reduced-motion:reduce){.page-tabs button[data-pending]{transition:none}}
 </style>
+<style id="progressive-dashboard-loading">
+.dashboard-image,.gallery-stage{position:relative}
+.dashboard-loading-status[hidden],.dashboard-spinner[hidden]{display:none!important}
+.dashboard-image .dashboard-loading-status,.gallery-stage .dashboard-loading-status{position:absolute;z-index:3;top:12px;left:50%;transform:translateX(-50%);display:inline-flex!important;align-items:center;gap:9px;max-width:calc(100% - 24px);width:max-content;padding:9px 14px!important;border-radius:100px;border:1px solid #ffffff55;background:#172536f2;color:#fff!important;box-shadow:0 3px 14px #0005;font:600 12px/1.35 system-ui,sans-serif;text-align:center;pointer-events:none}
+.dashboard-loading-status>span{display:inline-block!important;padding:0!important;color:inherit!important}
+.dashboard-loading-status .dashboard-spinner{width:14px;height:14px;flex:0 0 14px;border:2px solid #ffffff60;border-top-color:#fff;border-radius:50%;animation:dashboard-spin .75s linear infinite}
+.dashboard-image .dashboard-loading-status[hidden],.gallery-stage .dashboard-loading-status[hidden],.dashboard-loading-status .dashboard-spinner[hidden]{display:none!important}
+@keyframes dashboard-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.dashboard-loading-status .dashboard-spinner{animation:none}}
+</style>
 </head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
 <div aria-hidden="true" class="scroll-indicator"><span id="site-progress"></span></div><div class="wrap">
@@ -452,133 +462,99 @@ function setAsset(img,src,alt,variant='',animate=false){
   else if(img.complete){if(img.naturalWidth>0)ready();else img.onerror()}
 }
 document.querySelectorAll('img[src]').forEach(img=>{if(!img.dataset.direct&&!img.src.startsWith('data:'))setAsset(img,img.dataset.original||img.getAttribute('src'),img.alt,img.closest('.shot')?'previews':'')});
-// Dashboard-only image cache: reuse loaded images and bound background work.
-const dashboardCache=new Map();
-const CACHE_LIMITS={previews:26,full:6};
-const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
-const canWarm=()=>!connection?.saveData&&!/^(slow-2g|2g)$/.test(connection?.effectiveType||'');
-function dashboardCandidates(page,variant){
-  const clean=page.src.replace(/^\.\//,'');
-  return [variantPath(clean,variant),clean,liveBase+encodeURIComponent(clean)];
-}
-function getDashboard(page,variant,priority='auto'){
-  const key=variantPath(page.src,variant);
-  let entry=dashboardCache.get(key);
-  if(entry){dashboardCache.delete(key);dashboardCache.set(key,entry);if(priority==='high')entry.image.fetchPriority='high';return entry.promise}
-  const image=new Image();image.decoding='async';image.fetchPriority=priority;
-  const candidates=dashboardCandidates(page,variant);
-  entry={image,settled:false,promise:null};
-  entry.promise=new Promise((resolve,reject)=>{
-    let attempt=0;
-    function fail(){if(++attempt<candidates.length){image.src=candidates[attempt];return}reject(new Error('Dashboard unavailable'))}
-    image.onerror=fail;
-    image.onload=async()=>{
-      try{if(image.decode)await image.decode()}catch(e){if(!image.naturalWidth){fail();return}}
-      image.onload=null;image.onerror=null;resolve(image);
-    };
-    image.src=candidates[0];
-  });
-  dashboardCache.set(key,entry);
-  const prune=()=>{
-    const prefix=variant+'/';let count=[...dashboardCache.keys()].filter(k=>k.startsWith(prefix)).length;
-    for(const [k,v] of dashboardCache){if(count<=CACHE_LIMITS[variant])break;
-      if(k.startsWith(prefix)&&v.settled&&!v.image.isConnected){dashboardCache.delete(k);count--}
-    }
-  };
-  entry.promise.then(()=>{entry.settled=true;prune()},()=>{entry.settled=true;if(dashboardCache.get(key)===entry)dashboardCache.delete(key)});
-  prune();return entry.promise;
-}
-let warmVersion=0;
-function warmAdjacent(pages,n,variant,valid=()=>true){
-  const version=++warmVersion;
-  if(!canWarm()||pages.length<2)return;
-  const run=async()=>{
-    for(const next of [...new Set([(n+1)%pages.length,(n+pages.length-1)%pages.length])]){
-      if(version!==warmVersion||!valid()||!canWarm())break;
-      try{await getDashboard(pages[next],variant,'low')}catch(e){}
-    }
-  };
-  if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:600});else setTimeout(run,120);
-}
-// Warm lightweight previews near the viewport, at most two background requests at once.
-// A separate queue keeps preview preloading from being cancelled by gallery navigation.
-const previewQueue=new Map();let previewWorkers=0,previewTimer=0;
-function schedulePreviewWarm(){
-  if(previewTimer||previewWorkers>=2||!previewQueue.size||!canWarm()||d.open||document.hidden)return;
-  previewTimer=setTimeout(()=>{
-    previewTimer=0;
-    if(!canWarm()||d.open||document.hidden)return;
-    while(previewWorkers<2&&previewQueue.size){
-      const [key,page]=previewQueue.entries().next().value;previewQueue.delete(key);
-      if(dashboardCache.has(key))continue;
-      previewWorkers++;
-      getDashboard(page,'previews','low').catch(()=>{}).finally(()=>{previewWorkers--;schedulePreviewWarm()});
-    }
-  },50);
-}
-function warmPreviews(pages,n){
-  if(!canWarm())return;
-  const ordered=[...pages.slice(n+1),...pages.slice(0,n+1)];
-  const first=new Map();
-  for(const page of ordered){const key=variantPath(page.src,'previews');if(!dashboardCache.has(key))first.set(key,page)}
-  for(const [key,page] of previewQueue)if(!first.has(key))first.set(key,page);
-  previewQueue.clear();for(const [key,page] of first)previewQueue.set(key,page);
-  schedulePreviewWarm();
-}
-function anticipatePreview(page){
-  if(!canWarm())return;
-  const key=variantPath(page.src,'previews');
-  // Move the hovered/focused page ahead of other speculative requests.
-  if(!dashboardCache.has(key)){
-    const rest=[...previewQueue];previewQueue.clear();previewQueue.set(key,page);
-    for(const [k,p] of rest)if(k!==key)previewQueue.set(k,p);
+// Demand-driven loading: only the selected page is requested. No speculative full-size downloads.
+function createLoader(limit){
+  const cache=new Map();let pending=null;
+  function cancel(){if(pending){pending.abort();pending=null}}
+  function load(page,variant){
+    cancel();
+    const key=variantPath(page.src,variant);
+    if(cache.has(key)){const item=cache.get(key);cache.delete(key);cache.set(key,item);return Promise.resolve(item)}
+    const clean=page.src.replace(/^\.\//,'');
+    const sources=[key,...(variant==='previews'?[variantPath(clean,'full')]:[]),clean];
+    if(location.origin!==new URL(liveBase).origin)sources.push(liveBase+encodeURIComponent(clean));
+    const image=new Image();image.decoding=variant==='full'?'async':'sync';image.fetchPriority='high';
+    image.loading='eager';
+    return new Promise((resolve,reject)=>{
+      let attempt=0,finished=false;
+      const task={abort(){if(finished)return;finished=true;image.onload=null;image.onerror=null;image.removeAttribute('src');reject(new Error('Superseded image request'))}};
+      pending=task;
+      function complete(item,error){if(finished)return;finished=true;image.onload=null;image.onerror=null;if(pending===task)pending=null;
+        if(error){reject(error);return}
+        cache.set(key,item);while(cache.size>limit){cache.delete(cache.keys().next().value)}resolve(item);
+      }
+      function fail(){if(finished)return;if(++attempt<sources.length){image.src=sources[attempt];return}complete(null,new Error('Dashboard unavailable'))}
+      image.onerror=fail;
+      image.onload=async()=>{
+        if(finished)return;
+        // Paint lightweight previews immediately; decode full resolution off-screen before replacing them.
+        if(variant==='full'&&image.decode){try{await image.decode()}catch(e){if(!image.naturalWidth){fail();return}}}
+        if(finished)return;
+        complete({image,source:sources[attempt]});
+      };
+      image.src=sources[0];
+    });
   }
-  schedulePreviewWarm();
+  return {load,cancel,peek:(page,variant)=>cache.get(variantPath(page.src,variant))};
 }
-document.addEventListener('visibilitychange',schedulePreviewWarm);
-// Adopt the actual decoded node, rather than changing the visible image's src.
 function adoptDashboard(old,loaded,page){
   if(old===loaded)return old;
-  if(loaded.isConnected)throw new Error('Dashboard image already in use');
-  for(const attr of [...old.attributes])if(!['src','srcset','alt','loading','fetchpriority','aria-busy'].includes(attr.name))loaded.setAttribute(attr.name,attr.value);
+  // Each surface owns its own cached image nodes, so an image cannot be stolen from another view.
+  for(const attr of [...old.attributes])if(!['src','srcset','alt','loading','fetchpriority','decoding','aria-busy'].includes(attr.name))loaded.setAttribute(attr.name,attr.value);
   loaded.alt=page.alt;loaded.hidden=false;loaded.classList.remove('is-loading');
-  loaded.loading='eager';loaded.decoding='async';
-  old.replaceWith(loaded);
-  if(old.id==='gallery-image'&&!reduce&&typeof loaded.animate==='function')loaded.animate([{opacity:.92},{opacity:1}],{duration:120,easing:'ease-out'});
-  return loaded;
+  loaded.loading='eager';old.replaceWith(loaded);return loaded;
+}
+function makeLoadingStatus(parent){
+  const status=document.createElement('span');status.className='dashboard-loading-status';status.hidden=true;
+  status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  const spinner=document.createElement('span');spinner.className='dashboard-spinner';spinner.setAttribute('aria-hidden','true');
+  const message=document.createElement('span');status.append(spinner,message);parent.append(status);
+  return (text='')=>{message.textContent=text;status.hidden=!text;spinner.hidden=!text||text.startsWith('Unable')||text.startsWith('Full quality unavailable');if(text)parent.setAttribute('aria-busy','true');else parent.removeAttribute('aria-busy')};
 }
 const galleryStage=document.querySelector('.gallery-stage');
+const galleryStatus=makeLoadingStatus(galleryStage);
+const galleryPreviewLoader=createLoader(8),galleryFullLoader=createLoader(3);
 let galleryRequest=0,galleryShown=null;
 function galleryLabel(page,n,pages){cap.textContent=(n+1)+' of '+pages.length+' — '+pageName(page)}
-
+function markGallerySelection(target){pageButtons.forEach((b,k)=>{if(k===target)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 function show(n){
   const pages=galleries[active];index=(n+pages.length)%pages.length;
   const target=index,page=pages[target],key=active,request=++galleryRequest;
-  ++warmVersion;
+  galleryPreviewLoader.cancel();galleryFullLoader.cancel();
   const valid=()=>request===galleryRequest&&key===active&&d.open;
-  galleryStage.setAttribute('aria-busy','true');
-  if(!galleryShown)cap.textContent='Loading dashboard…';
-  function commit(loaded){
+  markGallerySelection(target);document.getElementById('gallery-original').href=page.src;
+  galleryLabel(page,target,pages);
+  if(galleryShown?.key===key&&galleryShown.index===target&&galleryShown.full){galleryStatus();return}
+  galleryStatus('Loading '+pageName(page)+'…');
+  function commit(item,full){if(!valid())return;i=adoptDashboard(i,item.image,page);galleryShown={key,index:target,full};galleryLabel(page,target,pages)}
+  const cachedFull=galleryFullLoader.peek(page,'full');
+  if(cachedFull){commit(cachedFull,true);galleryStatus();return}
+  galleryPreviewLoader.load(page,'previews').then(item=>{
     if(!valid())return;
-    i=adoptDashboard(i,loaded,page);galleryShown={key,index:target};
-    galleryLabel(page,target,pages);document.getElementById('gallery-original').href=page.src;
-    pageButtons.forEach((b,k)=>{if(k===target)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
-    galleryStage.removeAttribute('aria-busy');warmAdjacent(pages,target,'full',valid);
-  }
-  getDashboard(page,'full','high').then(commit).catch(()=>{
-    if(!valid())return;
-    galleryStage.removeAttribute('aria-busy');
-    if(galleryShown){index=galleryShown.index;cap.textContent='Unable to load selected page — showing previous dashboard'}
+    const alreadyFull=!item.source.startsWith('previews/');commit(item,alreadyFull);
+    if(alreadyFull){galleryStatus();return}
+    galleryStatus('Loading full quality…');
+    // Allow the preview to paint before beginning the selected high-resolution upgrade.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      if(!valid())return;
+      galleryFullLoader.load(page,'full').then(full=>{if(!valid())return;commit(full,true);galleryStatus()}).catch(()=>{
+        if(!valid())return;galleryStatus();cap.textContent=(target+1)+' of '+pages.length+' — '+pageName(page)+' · Preview (full quality unavailable)';
+      });
+    }));
+  }).catch(()=>{
+    if(!valid())return;galleryStatus();
+    if(galleryShown){index=galleryShown.index;markGallerySelection(index);document.getElementById('gallery-original').href=pages[index].src;cap.textContent='Unable to load selected page — showing previous dashboard'}
     else cap.textContent='Dashboard unavailable — use Open original';
   });
 }
 function createThumbs(){
   const pages=galleries[active];pageButtons=pages.map((p,n)=>{
     const b=document.createElement('button');b.type='button';b.className='gallery-thumb';b.setAttribute('aria-label','Show page '+(n+1)+': '+pageName(p));
-    const img=document.createElement('img');img.width=57;img.height=35;img.loading='lazy';img.decoding='async';
+    const img=document.createElement('img');img.width=57;img.height=35;img.loading='lazy';img.decoding='async';img.fetchPriority='low';img.alt='';
+    // Missing thumbnails must never trigger large PNG downloads in the background.
+    img.onerror=()=>{img.hidden=true};img.src=variantPath(p.src,'thumbs');
     const span=document.createElement('span');span.textContent=(n+1)+' · '+pageName(p);
-    b.append(img,span);setAsset(img,p.src,'','thumbs');
-    b.addEventListener('click',()=>show(n));return b;
+    b.append(img,span);b.addEventListener('click',()=>show(n));return b;
   });
   if(active==='pgip'){
     const label=t=>{const el=document.createElement('div');el.className='pgip-gallery-group';el.textContent=t;return el};
@@ -586,20 +562,15 @@ function createThumbs(){
   }else thumbRail.replaceChildren(...pageButtons);
 }
 function open(name,start=0){
-  if(!galleries[name])return;trigger=document.activeElement;active=name;createThumbs();
+  if(!galleries[name])return;trigger=document.activeElement;active=name;
   const page=galleries[name][start];
   if(!galleryShown||galleryShown.key!==name||galleryShown.index!==start){
-    // Do not show a different project's dashboard while opening a new gallery.
     const fresh=document.createElement('img');fresh.id='gallery-image';fresh.alt='';fresh.decoding='async';
     i.replaceWith(fresh);i=fresh;galleryShown=null;
-    document.getElementById('gallery-original').href=page.src;
-    // If the requested preview is already visible, show it immediately as a temporary image.
     const card=document.querySelector('[data-gallery="'+name+'"] img');
-    if(card?.complete&&card.naturalWidth&&card.dataset.original===page.src){
-      i.src=card.currentSrc||card.src;i.alt=page.alt;
-    }
+    if(card?.complete&&card.naturalWidth&&card.dataset.original===page.src){i.src=card.currentSrc||card.src;i.alt=page.alt}
   }
-  d.showModal();show(start);document.getElementById('gallery-close').focus();
+  pageButtons=[];thumbRail.replaceChildren();d.showModal();show(start);createThumbs();markGallerySelection(index);document.getElementById('gallery-close').focus();
 }
 document.querySelectorAll('[data-open-gallery]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.openGallery)));
 document.querySelectorAll('[data-gallery]').forEach(b=>{
@@ -619,8 +590,10 @@ document.querySelectorAll('[data-gallery]').forEach(b=>{
   const tabs=document.createElement('div');tabs.className='page-tabs';tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Quick report page selection');
   let img=b.querySelector('img');const caption=b.querySelector('.shot-caption');
   let previewRequest=0,shown=0;
+  const previewLoader=createLoader(10);
+  const previewStatus=makeLoadingStatus(b.querySelector('.dashboard-image'));
   const idleLabel=lbl.textContent;
-  const buttons=pages.map((p,n)=>{const t=document.createElement('button');t.type='button';t.textContent=pageName(p);t.setAttribute('aria-pressed',String(n===0));t.addEventListener('click',()=>change(n));t.addEventListener('pointerenter',()=>anticipatePreview(p));t.addEventListener('focus',()=>anticipatePreview(p));return t});
+  const buttons=pages.map((p,n)=>{const t=document.createElement('button');t.type='button';t.textContent=pageName(p);t.setAttribute('aria-pressed',String(n===0));t.addEventListener('click',()=>change(n));return t});
   const groups=[];
   function syncGroup(n){
     if(k!=='pgip')return;
@@ -632,40 +605,33 @@ document.querySelectorAll('[data-gallery]').forEach(b=>{
   }
   function syncSelection(n){select.value=String(n);buttons.forEach((x,j)=>x.setAttribute('aria-pressed',String(n===j)));syncGroup(n)}
   function change(n){
-    if(n<0||n>=pages.length)return;
-    if(n===shown&&current===shown){warmPreviews(pages,n);return}
-    current=n;const request=++previewRequest,p=pages[n];++warmVersion;
-    // Update selection immediately; the old image and its caption stay until the new image decodes.
-    syncSelection(n);b.setAttribute('aria-busy','true');
-    lbl.textContent='Loading '+pageName(p)+'…';lbl.setAttribute('role','status');
+    if(n<0||n>=pages.length||n===current)return;
+    current=n;const request=++previewRequest,p=pages[n];previewLoader.cancel();
+    syncSelection(n);
+    if(n===shown){previewStatus();lbl.textContent=idleLabel;buttons.forEach(x=>x.removeAttribute('data-pending'));return}
+    previewStatus('Loading '+pageName(p)+'…');lbl.textContent='Loading '+pageName(p)+'…';
     buttons.forEach((x,j)=>x.toggleAttribute('data-pending',j===n));
-    getDashboard(p,'previews','high').then(loaded=>{
+    previewLoader.load(p,'previews').then(item=>{
       if(request!==previewRequest)return;
-      img=adoptDashboard(img,loaded,p);img.dataset.original=p.src;shown=n;
-      syncSelection(n);caption.textContent='Dashboard preview — '+pageName(p);b.removeAttribute('aria-busy');
+      img=adoptDashboard(img,item.image,p);img.dataset.original=p.src;shown=n;
+      syncSelection(n);caption.textContent='Dashboard preview — '+pageName(p);previewStatus();
       lbl.textContent=idleLabel;buttons.forEach(x=>x.removeAttribute('data-pending'));
-      warmPreviews(pages,n);
     }).catch(()=>{
       if(request!==previewRequest)return;
-      current=shown;syncSelection(shown);b.removeAttribute('aria-busy');lbl.textContent=idleLabel;buttons.forEach(x=>x.removeAttribute('data-pending'));
+      current=shown;syncSelection(shown);previewStatus();lbl.textContent=idleLabel;buttons.forEach(x=>x.removeAttribute('data-pending'));
       caption.textContent='Dashboard preview — '+pageName(pages[shown])+' (selected page unavailable)';
     });
   }
   if(k==='pgip'){
     const groupTabs=document.createElement('div');groupTabs.className='pgip-preview-groups';groupTabs.setAttribute('role','group');groupTabs.setAttribute('aria-label','PGIP report sections');
-    ['Main report · 6','Drillthrough · 4'].forEach((name,j)=>{const t=document.createElement('button');t.type='button';t.textContent=name;t.addEventListener('click',()=>change(j===0?0:6));t.addEventListener('pointerenter',()=>anticipatePreview(pages[j===0?0:6]));groups.push(t);groupTabs.append(t)});
+    ['Main report · 6','Drillthrough · 4'].forEach((name,j)=>{const t=document.createElement('button');t.type='button';t.textContent=name;t.addEventListener('click',()=>change(j===0?0:6));groups.push(t);groupTabs.append(t)});
     const note=document.createElement('small');note.className='pgip-preview-context';toolbar.append(note);
     b.before(groupTabs);
   }
   tabs.append(...buttons);b.before(tabs);syncGroup(0);
   select.addEventListener('change',()=>change(Number(select.value)));
   b.addEventListener('click',()=>open(k,shown));
-  // Start before the project enters the screen, rather than after the first click.
-  if('IntersectionObserver' in window){const near=new IntersectionObserver(entries=>{
-    if(entries.some(e=>e.isIntersecting)){near.disconnect();warmPreviews(pages,shown)}
-  },{rootMargin:'750px 0px'});near.observe(toolbar)}
-  else toolbar.addEventListener('pointerenter',()=>warmPreviews(pages,shown),{once:true});
-  select.addEventListener('focus',()=>warmPreviews(pages,shown));
+
 });
 
 document.getElementById('gallery-close').addEventListener('click',()=>d.close());
@@ -673,7 +639,7 @@ document.getElementById('gallery-prev').addEventListener('click',()=>show(index-
 document.getElementById('gallery-next').addEventListener('click',()=>show(index+1));
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();show(index-1)}if(e.key==='ArrowRight'){e.preventDefault();show(index+1)}});
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
-d.addEventListener('close',()=>{++galleryRequest;++warmVersion;galleryStage.removeAttribute('aria-busy');if(trigger)trigger.focus();schedulePreviewWarm()});
+d.addEventListener('close',()=>{++galleryRequest;galleryPreviewLoader.cancel();galleryFullLoader.cancel();galleryStatus();if(trigger)trigger.focus()});
 const insights={
 dubai:{title:'Dubai Real Estate Intelligence',source:'DLD-derived data · Snapshot 07 Dec 2026',kpis:[['1.39M','Registered records'],['AED 3.85T','Registered value'],['244','Known areas']],metric:'Off-plan registration share',value:'46.8%',pct:46.8,note:'652,810 off-plan records in the supplied DLD-derived snapshot.'},
 pgip:{title:'Product Growth Intelligence Platform',source:'Synthetic e-commerce · FY2024–25',kpis:[['$931.7K','Completed revenue'],['$281.4K','Completed profit'],['30.2%','Profit margin']],metric:'Order noncompletion rate',value:'31.9%',pct:31.9,note:'574 of 1,800 placed orders were cancelled or returned.'},
